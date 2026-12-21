@@ -753,6 +753,7 @@ function initGarden(){
   }
   let builderScene,builderCamera,builderRenderer,builderGround,builderSun,builderSunLight,builderPlants=[],builderSelected="daisy",builderSunValue=35;
   let builderStart=null,builderDragging=false,builderLastX=0,builderLastY=0,builderYaw=0,builderPitch=.9,builderRadius=11.8;
+  let builderDecorFlowers=[],builderDecorButterflies=[],builderFireflies=[],builderRipples=[],builderWater=null;
   const buildSpec={
     daisy:{height:.72,petals:12,layers:1,petal:"#fffdf2",center:"#e8b94f",size:.22,desc:"Margarida"},
     sunflower:{height:1.02,petals:18,layers:2,petal:"#f4bd3e",center:"#71452a",size:.28,desc:"Girassol"},
@@ -822,38 +823,38 @@ function initGarden(){
     c.addEventListener("pointerup",e=>{if(builderStart&&!builderDragging)builderPlantAt(e.clientX,e.clientY);builderStart=null;builderDragging=false;});c.addEventListener("pointercancel",()=>{builderStart=null;builderDragging=false;});
     c.addEventListener("wheel",e=>{e.preventDefault();builderRadius=THREE.MathUtils.clamp(builderRadius+e.deltaY*.01,8,19);builderCameraUpdate();},{passive:false});
   }
-  function setupBuilder(){
-    builderScene=new THREE.Scene();builderScene.background=new THREE.Color("#dce9dd");builderScene.fog=new THREE.Fog("#dce9dd",16,32);builderCamera=new THREE.PerspectiveCamera(42,1,.1,80);
-    builderRenderer=new THREE.WebGLRenderer({canvas:$("builder3d"),antialias:true,alpha:false,powerPreference:"high-performance"});builderRenderer.setPixelRatio(Math.min(devicePixelRatio,1.7));builderRenderer.shadowMap.enabled=true;builderRenderer.shadowMap.type=THREE.PCFSoftShadowMap;builderRenderer.outputColorSpace=THREE.SRGBColorSpace;builderRenderer.toneMapping=THREE.ACESFilmicToneMapping;builderRenderer.toneMappingExposure=1.12;
-    builderScene.add(new THREE.HemisphereLight("#f7f9e9","#82966f",2.25));const fill=new THREE.DirectionalLight("#fff3d8",1.4);fill.position.set(-5,9,5);builderScene.add(fill);
-    builderSunLight=new THREE.DirectionalLight("#ffe4ac",2.7);builderSunLight.position.set(-4,6,-4);builderSunLight.castShadow=true;builderSunLight.shadow.mapSize.set(1024,1024);builderScene.add(builderSunLight);
-    builderGround=builderMesh(builderScene,new THREE.PlaneGeometry(16,11),builderMat("#b7cfaa",.98),[0,0,0]);builderGround.rotation.x=-Math.PI/2;
-    builderMesh(builderScene,new THREE.BoxGeometry(16,.22,11),builderMat("#8ba879",1),[0,-.15,0]);
-    builderSun=new THREE.Group();builderScene.add(builderSun);builderMesh(builderSun,new THREE.SphereGeometry(.38,24,16),new THREE.MeshBasicMaterial({color:"#ffd477"}),null,null);
-    const borderMat=builderMat("#91ae82",.9);for(const side of [-1,1]){builderMesh(builderScene,new THREE.BoxGeometry(16,.12,.12),borderMat,[0,-.02,side*5.48]);builderMesh(builderScene,new THREE.BoxGeometry(.12,.12,11),borderMat,[side*7.98,-.02,0]);}
-    for(let i=0;i<65;i++){const a=i*2.39996,r=2.5+(i%8)*.56,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)>7.5||Math.abs(z)>5.1)continue;const grass=builderMesh(builderScene,new THREE.ConeGeometry(.028,.13+(i%4)*.025,5),builderMat(i%2?"#76986b":"#88a978"),[x,.01,z]);grass.rotation.z=(Math.random()-.5)*.28;}
-    const pebbleMat=builderMat("#d8d4bf",.92);for(let i=0;i<26;i++){const a=i*2.4,r=2.8+(i%3)*.4,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)<7.3&&Math.abs(z)<5)builderMesh(builderScene,new THREE.DodecahedronGeometry(.07+(i%3)*.018,0),pebbleMat,[x,.02,z],[1,.5,.8]);}
-    builderCameraUpdate();moveBuilderSun(35);resizeBuilder();bindBuilder();restoreBuilderGarden();updateBuilderCount();
+  function addBuilderLine(parent,a,b,radius,material){
+    const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),direction=end.clone().sub(start);
+    const mesh=builderMesh(parent,new THREE.CylinderGeometry(radius*.82,radius,direction.length(),8),material,start.clone().add(end).multiplyScalar(.5).toArray());
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction.normalize());return mesh;
   }
-  function animateBuilder(dt,t){
-    if(!builderRenderer)return;builderSun.position.y=builderSunLight.position.y+Math.sin(t*.55)*.035;
-    builderPlants.forEach(root=>{const kind=root.userData.kind,head=root.userData.head,phase=root.userData.phase;
-      if(kind==="sunflower"){const dx=builderSun.position.x-root.position.x,dz=builderSun.position.z-root.position.z;head.rotation.z+=(THREE.MathUtils.clamp(-dx*.025,-.25,.25)-head.rotation.z)*.025;head.rotation.x+=(THREE.MathUtils.clamp(dz*.018,-.18,.18)-head.rotation.x)*.025;}
-      if(kind==="daisy"){root.rotation.z=Math.sin(t*1.45+phase)*.018;root.userData.petals.forEach(p=>{p.rotation.y=p.userData.angle+Math.sin(t*2.2+p.userData.phase)*.035;});}
-      if(kind==="rose"||kind==="whiteRose"){head.rotation.y=Math.sin(t*.3+phase)*.055;root.userData.petals.forEach(p=>{p.rotation.y=p.userData.angle+Math.sin(t*.48+p.userData.phase)*.035;});}
-      if(kind==="alstroemeria"){head.rotation.y=Math.sin(t*.65+phase)*.06;root.rotation.z=Math.sin(t*1.25+phase)*.025;root.userData.petals.forEach(p=>{p.rotation.z=Math.sin(t*2.1+p.userData.phase)*.045;});}
-      if(kind==="lily"){const open=root.userData.dayOpen??.8;head.rotation.z+=(Math.sin(t*.55+phase)*.04-head.rotation.z)*.035;root.userData.petals.forEach(p=>{p.rotation.z=Math.sin(t*.75+p.userData.phase)*.018+(1-open)*.14;});}
-      if(kind==="peony"){head.rotation.y=Math.sin(t*.28+phase)*.035;root.userData.petals.forEach(p=>{p.rotation.z=Math.sin(t*.62+p.userData.phase)*.045;});}
-      if(kind==="tulip"){const openness=root.userData.dayOpen??.8;root.userData.petals.forEach(p=>{p.scale.y=.24*(.35+.65*openness);p.rotation.z=-Math.cos((p.position.x+p.position.z)*12)*(.15+.28*(1-openness));});}
-    });builderRenderer.render(builderScene,builderCamera);
+  function addBuilderDecorFlower(x,z,colors,scale,phase){
+    const group=new THREE.Group();group.position.set(x,.025,z);group.scale.setScalar(scale);builderScene.add(group);
+    const green=builderMat("#56875b",.86),leaf=builderMat("#83b779",.82),center=builderMat(colors[1]||"#f4c85e",.58),petalMats=colors.map(c=>builderMat(c,.46));
+    builderMesh(group,new THREE.CylinderGeometry(.018,.03,.34,7),green,[0,.17,0]);
+    for(const side of [-1,1]){const l=builderMesh(group,new THREE.SphereGeometry(1,9,7),leaf,[side*.095,.15,0],[.16,.035,.07]);l.rotation.z=side*.42;l.rotation.y=side*.25;}
+    const bloom=new THREE.Group();bloom.position.y=.34;group.add(bloom);
+    for(let i=0;i<6;i++){const a=i/6*Math.PI*2,petal=builderMesh(bloom,new THREE.SphereGeometry(1,9,7),petalMats[i%petalMats.length],[Math.cos(a)*.075,.012,Math.sin(a)*.075],[.095,.025,.052]);petal.rotation.y=-a;}
+    builderMesh(bloom,new THREE.SphereGeometry(.045,10,8),center,[0,.035,0],[1,.6,1]);
+    builderDecorFlowers.push({group,bloom,phase,sway:.035+scale*.012});return group;
   }
-  try{
-    setup();setupBuilder();
-  }catch(err){
-    console.error(err);$('statusText').textContent='Não foi possível iniciar o 3D';
-    loader.innerHTML='<div><strong>Seu navegador não iniciou o 3D</strong>Atualize o navegador e verifique se a aceleração gráfica está ativa.</div>';
+  function addBuilderTree(x,z,variant){
+    const group=new THREE.Group();group.position.set(x,0,z);builderScene.add(group);
+    const trunk=builderMat("#8c6247",.94),leafA=builderMat(variant?"#6eaa79":"#75ad72",.91),leafB=builderMat(variant?"#8ec78a":"#9cc985",.88),blossom=builderMat(variant?"#f4c0d0":"#fff0d6",.55);
+    builderMesh(group,new THREE.CylinderGeometry(.12,.19,1.25,9),trunk,[0,.62,0]);
+    const c1=builderMesh(group,new THREE.SphereGeometry(1,13,10),leafA,[0,1.65,0],[.88,.82,.78]);
+    builderMesh(group,new THREE.SphereGeometry(1,12,9),leafB,[-.48,1.52,.08],[.55,.55,.57]);
+    builderMesh(group,new THREE.SphereGeometry(1,12,9),leafB,[.48,1.62,-.05],[.57,.58,.58]);
+    builderMesh(group,new THREE.SphereGeometry(1,12,9),leafA,[.02,2.12,-.02],[.57,.58,.56]);
+    for(let i=0;i<7;i++){const a=i*2.399,r=.43+(i%2)*.18;builderMesh(group,new THREE.SphereGeometry(.055,7,6),blossom,[Math.cos(a)*r,1.65+(i%3)*.19,Math.sin(a)*r],[1,.8,1]);}
+    builderDecorFlowers.push({group,phase:x*.6,sway:.012});return group;
   }
-}
-</script>
-</body>
-</html>
+  function addBuilderButterfly(x,z,color,phase){
+    const group=new THREE.Group();builderScene.add(group);
+    const body=builderMat("#66546b",.65),wing=new THREE.MeshStandardMaterial({color,roughness:.38,side:THREE.DoubleSide,emissive:color,emissiveIntensity:.12});
+    builderMesh(group,new THREE.CapsuleGeometry(.022,.15,3,6),body,[0,0,0]);const wings=[];
+    for(const side of [-1,1]){const w=builderMesh(group,new THREE.SphereGeometry(1,10,8),wing,[side*.105,.035,0],[.12,.16,.025]);wings.push({mesh:w,side});}
+    builderDecorButterflies.push({group,wings,phase,x,z});
+  }
+  function createBuilderLandscape(){
+    const rock=builderMat("#c7b99f",.95),rockLight=builderMat("#ddd0b6",.9),soil=builderMat("#b68b67",.98),wood=builderMat("#9b704d",.94),waterMat=new THREE.MeshStandardMaterial({color:"#78cbd0",roughness:.22,metalness:.06,transparent:true,opacity:.9});
