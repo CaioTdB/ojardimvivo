@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#edf1e7">
+<meta name="theme-color" content="#f5eaf3">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="description" content="Entre em um jardim 3D interativo. Escolha uma flor, mova o sol e descubra pequenas surpresas ao cuidar do seu jardim.">
 <meta property="og:title" content="Jardim Vivo — um mundo que floresce ao seu toque">
@@ -105,9 +105,126 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:18px 3px 0;co
 @media(max-width:920px){.layout{grid-template-columns:1fr}.panel{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel .rule{display:none}.quote{grid-column:1/-1}.hero{align-items:start;flex-direction:column;gap:13px}.hero p{max-width:520px}}
 @media(max-width:580px){.page{padding:16px 12px 24px}header{margin-bottom:21px}.headright{display:none}.headtools{gap:0}.sound-hint{display:none}.sound-toggle{padding:8px 10px}.hero{margin-bottom:16px}.stage-card{padding:10px;border-radius:18px}.viewport{height:440px;min-height:400px}.panel{display:flex;padding:17px;border-radius:18px}.stagefoot{flex-direction:column;align-items:stretch}.stageactions .btn{flex:1;justify-content:center}.tip{max-width:100%}footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* JARDIM VIVO — identidade botânica mais colorida */
+:root{
+  --ink:#3d3650;--muted:#80788f;--green:#426b59;--green2:#6c9278;
+  --paper:#f5eaf3;--cream:#fffaf5;--line:#eadce9;--gold:#e9ba58;
+}
+body{
+  background:
+    radial-gradient(ellipse at 7% 12%,rgba(255,179,195,.47),transparent 28%),
+    radial-gradient(ellipse at 93% 11%,rgba(196,177,242,.42),transparent 27%),
+    radial-gradient(ellipse at 4% 84%,rgba(255,211,153,.42),transparent 25%),
+    radial-gradient(ellipse at 95% 88%,rgba(153,210,183,.40),transparent 28%),
+    linear-gradient(135deg,#f8edf1 0%,#f1effb 44%,#f8f0df 100%);
+  background-attachment:fixed;
+}
+.page{position:relative;z-index:1}
+.ambient-decor{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ambient-decor svg{position:absolute;width:clamp(100px,13vw,190px);height:auto;overflow:visible;opacity:.48;filter:drop-shadow(0 8px 18px rgba(111,79,132,.12));animation:petal-drift 13s ease-in-out infinite}
+.ambient-decor .decor-one{left:-25px;top:9vh;transform:rotate(-13deg)}
+.ambient-decor .decor-two{right:-20px;top:23vh;animation-delay:-4s;transform:rotate(12deg)}
+.ambient-decor .decor-three{left:-15px;bottom:5vh;animation-delay:-8s;transform:rotate(10deg)}
+.ambient-decor .decor-four{right:-22px;bottom:8vh;animation-delay:-2s;transform:rotate(-15deg)}
+@keyframes petal-drift{0%,100%{translate:0 0}50%{translate:0 -11px}}
+header{position:relative}
+.brandmark{background:linear-gradient(145deg,#ffd4df,#e8d8ff 55%,#cdebd7);color:#875b8e;box-shadow:0 5px 18px rgba(194,137,190,.18)}
+.headright{color:#8b7097}
+.sound-toggle{border-color:#e5d4eb;background:linear-gradient(135deg,#fff7ed,#f6edff);color:#72517e;box-shadow:0 5px 16px rgba(146,112,169,.10)}
+.sound-toggle:hover{background:linear-gradient(135deg,#ffe9ef,#eee4ff)}
+.sound-toggle.enabled{background:linear-gradient(120deg,#5c7d64,#7960a1);border-color:transparent;color:#fff}
+.sound-hint{color:#967d9b}
+.kicker{color:#a35f91}
+h1{color:#40364f}
+.hero p{color:#786a88}
+.stage-card,.panel{
+  background:linear-gradient(145deg,rgba(255,252,247,.96),rgba(255,244,248,.94) 54%,rgba(246,242,255,.95));
+  border-color:rgba(225,203,226,.9);
+  box-shadow:0 22px 60px rgba(102,76,123,.10),0 3px 12px rgba(215,153,177,.08);
+  backdrop-filter:blur(10px);
+}
+.panel{background:linear-gradient(155deg,rgba(255,252,246,.97),rgba(249,242,255,.96) 47%,rgba(239,249,239,.96))}
+.stage-label{color:#92719a}
+.status{background:linear-gradient(100deg,#e5f3e8,#f5e9f7);color:#5b7965}
+.dot{background:#65a77d;box-shadow:0 0 0 3px #d8efdf}
+.viewport{background:linear-gradient(180deg,#dfdafa 0%,#f8e7ed 39%,#f8e4c9 72%,#cfe7ca 100%)}
+.builder-viewport{background:linear-gradient(180deg,#dcdafa 0%,#f1dfef 39%,#f7e6c8 70%,#b8dfb5 100%)}
+.scene-tag{background:rgba(255,249,251,.82);color:#875d8e;border-color:rgba(255,255,255,.8)}
+.drag-hint{color:#846b8d;background:rgba(255,249,251,.76)}
+.flower-caption{color:#4d466c;text-shadow:0 1px 12px rgba(255,247,247,.92)}
+.caption-sub{color:#796c8b}
+.sunread{background:rgba(255,248,239,.82);color:#8a6d61}
+.tip{color:#83758e}
+.btn{border-color:#e7d9e9;background:linear-gradient(135deg,#fffdfa,#f9f1fb);color:#685875}
+.btn:hover{border-color:#d0b3d8;background:linear-gradient(135deg,#fff0f3,#f1eaff)}
+.btn.main{background:linear-gradient(115deg,#477b61,#6d659f);border-color:transparent;color:#fff;box-shadow:0 5px 13px rgba(91,105,131,.17)}
+.btn.main:hover{background:linear-gradient(115deg,#55896d,#7a70ad)}
+h2{color:#4e3d5e}
+.micro{color:#9d86a5}
+.flower,.build-flower{background:linear-gradient(135deg,#fffefa,#fff8fb);border-color:#eadfea;color:#443d52}
+.flower:nth-child(4n+1),.build-flower:nth-child(4n+1){background:linear-gradient(135deg,#fff4e9,#fff0f4)}
+.flower:nth-child(4n+2),.build-flower:nth-child(4n+2){background:linear-gradient(135deg,#fff8df,#f2f6e6)}
+.flower:nth-child(4n+3),.build-flower:nth-child(4n+3){background:linear-gradient(135deg,#f1edff,#f9effb)}
+.flower:nth-child(4n),.build-flower:nth-child(4n){background:linear-gradient(135deg,#eaf7ef,#f4f9ff)}
+.flower:hover,.build-flower:hover{border-color:#c99dc9;box-shadow:0 5px 16px rgba(165,118,167,.12)}
+.flower.selected,.build-flower.selected{background:linear-gradient(130deg,#ffe3eb,#eee4ff 65%,#e7f5e9);border-color:#ad83b4;box-shadow:inset 0 0 0 1px #bd94c2,0 5px 15px rgba(166,117,177,.12)}
+.flowericon{background:linear-gradient(145deg,#fff0dc,#f6e4f7);box-shadow:inset 0 1px 5px rgba(255,255,255,.9)}
+.flower:nth-child(4n+2) .flowericon,.build-flower:nth-child(4n+2) .flowericon{background:linear-gradient(145deg,#fff0b8,#f4e9c4)}
+.flower:nth-child(4n+3) .flowericon,.build-flower:nth-child(4n+3) .flowericon{background:linear-gradient(145deg,#eee4ff,#f8e5f1)}
+.flower:nth-child(4n) .flowericon,.build-flower:nth-child(4n) .flowericon{background:linear-gradient(145deg,#dcf2df,#e7edff)}
+.flowername{color:#51435d}
+.flowerdesc{color:#8b7894}
+.rule{background:linear-gradient(90deg,#f1d6e2,#e2d9f4,#d9eddd)}
+.controltop{color:#5f4b6b}
+.value{color:#927d9b}
+input[type=range]{background:linear-gradient(90deg,#edb6cb,#bba6df,#a8d5b3)}
+input[type=range]::-webkit-slider-thumb{background:#8868a2;box-shadow:0 0 0 1px #b78dbd}
+input[type=range]::-moz-range-thumb{background:#8868a2;box-shadow:0 0 0 1px #b78dbd}
+.note,.builder-hint{color:#8b7d91}
+.tool{border-color:#e8ddec;background:linear-gradient(135deg,#fffefa,#faf3fc);color:#63516f}
+.tool:nth-child(1){background:linear-gradient(135deg,#e8f4ff,#f3edff)}
+.tool:nth-child(2){background:linear-gradient(135deg,#e7f5e9,#f9f8e7)}
+.tool:nth-child(3){background:linear-gradient(135deg,#fff0f5,#f2eaff)}
+.tool:nth-child(4){background:linear-gradient(135deg,#fff4d9,#fff0ed)}
+.tool:hover{border-color:#c4a6d0;filter:saturate(1.12)}
+.tool.on{border-color:#ad87bd;background:linear-gradient(120deg,#f7e4f5,#e7f3e8);box-shadow:0 4px 13px rgba(157,119,170,.12)}
+.quote{background:linear-gradient(115deg,#ffebdf,#f7e8f5 53%,#e9f3e4);border:1px solid #efdeea;color:#735775}
+.quote small{color:#9a829c}
+.garden-tabs{background:linear-gradient(100deg,#f8dfe7,#eae2fb,#e1f0e3);border-color:#ead9e9;box-shadow:0 5px 18px rgba(170,129,175,.10)}
+.garden-tab{color:#826a8d}
+.garden-tab.active{background:linear-gradient(135deg,#fffaf5,#f8eafa);color:#5b4770;box-shadow:0 3px 12px rgba(117,86,142,.14)}
+.builder-count{background:linear-gradient(100deg,#e5f3e5,#f0e8fa);color:#5d6f68;border:1px solid #dce9dd}
+footer{color:#9b819e}
+.toast{background:linear-gradient(110deg,#4d7c62,#6d5b91);box-shadow:0 9px 30px rgba(74,53,99,.25)}
+.loader{color:#79618c}
+.loader strong{color:#574267}
+@media(max-width:920px){
+  .ambient-decor .decor-one{left:-48px;top:3vh}
+  .ambient-decor .decor-two{right:-45px;top:18vh}
+  .ambient-decor .decor-three{left:-45px;bottom:3vh}
+  .ambient-decor .decor-four{right:-48px;bottom:4vh}
+}
+@media(max-width:580px){
+  body{background-attachment:scroll}
+  .ambient-decor svg{width:clamp(90px,27vw,125px);opacity:.36}
+  .ambient-decor .decor-one{left:-42px;top:4vh}
+  .ambient-decor .decor-two{right:-48px;top:17vh}
+  .ambient-decor .decor-three{left:-47px;bottom:7vh}
+  .ambient-decor .decor-four{right:-43px;bottom:9vh}
+  .stage-card,.panel{background:linear-gradient(150deg,rgba(255,252,247,.97),rgba(251,242,250,.97) 65%,rgba(240,248,238,.97))}
+}
+@media(prefers-reduced-motion:reduce){.ambient-decor svg{animation:none}}
+
 </style>
 </head>
 <body>
+<div class="ambient-decor" aria-hidden="true">
+<svg class="decor decor-one" viewBox="0 0 180 180"><g transform="translate(88 90)"><ellipse cx="0" cy="-40" rx="19" ry="34" fill="#f28eae"/><ellipse cx="0" cy="-40" rx="19" ry="34" fill="#edb1ce" transform="rotate(60)"/><ellipse cx="0" cy="-40" rx="19" ry="34" fill="#d6a7ed" transform="rotate(120)"/><ellipse cx="0" cy="-40" rx="19" ry="34" fill="#f6b2a0" transform="rotate(180)"/><ellipse cx="0" cy="-40" rx="19" ry="34" fill="#f5c9a2" transform="rotate(240)"/><ellipse cx="0" cy="-40" rx="19" ry="34" fill="#dcacd9" transform="rotate(300)"/><circle r="18" fill="#f6d36d"/><circle r="6" fill="#fff3bd"/></g><path d="M147 27l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#e7b85c"/><circle cx="36" cy="131" r="5" fill="#df9bbb"/><path d="M33 28l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ae91d4"/></svg>
+<svg class="decor decor-two" viewBox="0 0 180 180"><g transform="translate(92 92)"><ellipse cx="0" cy="-34" rx="16" ry="27" fill="#f2a0b9"/><ellipse cx="0" cy="-34" rx="16" ry="27" fill="#e5a3df" transform="rotate(72)"/><ellipse cx="0" cy="-34" rx="16" ry="27" fill="#b6a2e8" transform="rotate(144)"/><ellipse cx="0" cy="-34" rx="16" ry="27" fill="#f6c18c" transform="rotate(216)"/><ellipse cx="0" cy="-34" rx="16" ry="27" fill="#edb2a8" transform="rotate(288)"/><circle r="14" fill="#f7d56e"/></g><path d="M31 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#e7b85c"/><path d="M140 121l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#b99bdf"/></svg>
+<svg class="decor decor-three" viewBox="0 0 180 180"><path d="M86 160Q73 125 90 96" fill="none" stroke="#78a889" stroke-width="5" stroke-linecap="round"/><path d="M88 132Q42 93 35 124Q55 153 88 132" fill="#92c69d"/><path d="M84 145Q121 98 146 122Q131 157 84 145" fill="#9bcf9f"/><g transform="translate(91 78)"><ellipse cx="0" cy="-26" rx="13" ry="23" fill="#f0a0b4"/><ellipse cx="0" cy="-26" rx="13" ry="23" fill="#d2a4e5" transform="rotate(72)"/><ellipse cx="0" cy="-26" rx="13" ry="23" fill="#f6c18f" transform="rotate(144)"/><ellipse cx="0" cy="-26" rx="13" ry="23" fill="#f4a9a3" transform="rotate(216)"/><ellipse cx="0" cy="-26" rx="13" ry="23" fill="#c4afe9" transform="rotate(288)"/><circle r="11" fill="#f6d06c"/></g><path d="M144 31l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#eabf63"/></svg>
+<svg class="decor decor-four" viewBox="0 0 180 180"><g transform="translate(91 92)"><ellipse cx="0" cy="-31" rx="15" ry="26" fill="#e8a6d6"/><ellipse cx="0" cy="-31" rx="15" ry="26" fill="#bca6e9" transform="rotate(60)"/><ellipse cx="0" cy="-31" rx="15" ry="26" fill="#f4b0a5" transform="rotate(120)"/><ellipse cx="0" cy="-31" rx="15" ry="26" fill="#f6cc91" transform="rotate(180)"/><ellipse cx="0" cy="-31" rx="15" ry="26" fill="#d5a8e4" transform="rotate(240)"/><ellipse cx="0" cy="-31" rx="15" ry="26" fill="#eda9be" transform="rotate(300)"/><circle r="14" fill="#f3d16d"/></g><path d="M31 37l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#b99ce3"/><path d="M146 136l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#e9b95d"/></svg>
+</div>
 <div class="page">
 <header><div class="brand"><span class="brandmark">✿</span><span>JARDIM VIVO</span></div><div class="headtools"><div><div class="headright">UMA EXPERIÊNCIA BOTÂNICA INTERATIVA · 3D</div><div class="sound-hint">Trilha lo-fi e sons do jardim</div></div><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" title="Ative a música e os efeitos sonoros"><span class="sound-icon" id="soundIcon">♫</span><span id="soundLabel">Ativar som</span></button></div></header>
 <section class="hero"><div><div class="kicker">Um pequeno universo para explorar</div><h1>Não olhe apenas.<br>Entre no jardim.</h1></div><p>Escolha uma espécie, mova a luz e cuide dela. Cada pétala tem volume, cada movimento responde ao seu toque.</p></section>
