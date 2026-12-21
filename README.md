@@ -34,7 +34,7 @@ Por segurança, o navegador exige uma interação do visitante antes de reproduz
 
 Site estático publicado pelo GitHub Pages:
 
-https://caiotdb.github.io/jardim-vivo/
+https://caiotdb.github.io/ojardimvivo/
 
 ## Requisitos técnicos
 
