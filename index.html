@@ -858,3 +858,103 @@ function initGarden(){
   }
   function createBuilderLandscape(){
     const rock=builderMat("#c7b99f",.95),rockLight=builderMat("#ddd0b6",.9),soil=builderMat("#b68b67",.98),wood=builderMat("#9b704d",.94),waterMat=new THREE.MeshStandardMaterial({color:"#78cbd0",roughness:.22,metalness:.06,transparent:true,opacity:.9});
+    // Broad, soft meadow patches break up the flat green floor.
+    const meadowA=builderMesh(builderScene,new THREE.SphereGeometry(1,20,12),builderMat("#a1c58e",1),[-.4,-.075,-.2],[6.8,.18,4.2]);
+    const meadowB=builderMesh(builderScene,new THREE.SphereGeometry(1,18,12),builderMat("#b4ce98",1),[1.7,-.08,1.9],[4.9,.15,2.7]);
+    // Curved stepping-stone path at the left edge, leaving the centre open for planting.
+    const path=[[-3.9,4.9],[-4.25,4.15],[-3.9,3.35],[-4.25,2.55],[-3.8,1.72],[-3.45,.88],[-3.7,.05],[-3.3,-.78],[-3.55,-1.6],[-3.15,-2.42],[-2.9,-3.25],[-2.45,-4.05]];
+    path.forEach((pt,i)=>{const stone=builderMesh(builderScene,new THREE.DodecahedronGeometry(.33+(i%3)*.035,0),i%3===0?rockLight:rock,[pt[0],.035,pt[1]],[1.12,.19,.78]);stone.rotation.y=i*.39;});
+    // Three raised flower beds frame the lawn.
+    const beds=[{x:-6.55,z:-1.2,rx:1.1,rz:2.45},{x:-2.2,z:-4.55,rx:1.6,rz:.55},{x:6.55,z:1.05,rx:.95,rz:2.1}];
+    beds.forEach((bed,bi)=>{
+      builderMesh(builderScene,new THREE.SphereGeometry(1,20,12),soil,[bed.x,.012,bed.z],[bed.rx,.13,bed.rz]);
+      for(let i=0;i<10;i++){const a=i/10*Math.PI*2,x=bed.x+Math.cos(a)*bed.rx*.94,z=bed.z+Math.sin(a)*bed.rz*.94;builderMesh(builderScene,new THREE.DodecahedronGeometry(.095,0),i%2?rock:rockLight,[x,.045,z],[1,.55,.85]);}
+    });
+    const palettes=[["#f08bad","#e8b4ed","#f6cf72"],["#f7a96f","#fff0bd","#e56e83"],["#b59be7","#e4c6fa","#f7d36f"],["#e78aa6","#fff1dd","#a9d7ad"],["#f5cc65","#f28ca7","#d2a9eb"]];
+    const flowers=[[-7.1,-3.2],[-6.7,-2.25],[-6.9,-.2],[-6.5,.45],[-6.9,2.15],[-6.2,3.0],[-3.4,-4.6],[-2.4,-4.72],[-1.35,-4.58],[5.9,-.9],[6.7,-.15],[6.9,1.0],[6.55,2.1],[5.95,3.0],[4.6,4.45],[3.7,4.65],[-5.2,4.3],[.2,4.65]];
+    flowers.forEach((pt,i)=>addBuilderDecorFlower(pt[0],pt[1],palettes[i%palettes.length],.92+(i%3)*.16,i*.8));
+    // Little wildflower islands bring colour into the open lawn, while leaving paths and planting space between them.
+    const islandMats=[builderMat("#93bf7d",1),builderMat("#a5c98e",1),builderMat("#87b576",1),builderMat("#b0cc91",1)];
+    const islands=[[-2.65,-2.45],[.05,-3.05],[2.55,-2.25],[3.25,.25],[2.2,2.7],[-1.15,3.05],[-3.25,.35]];
+    const offsets=[[-.39,-.1],[-.12,.24],[.25,-.2],[.43,.2]];
+    islands.forEach((pt,i)=>{
+      builderMesh(builderScene,new THREE.SphereGeometry(1,16,10),islandMats[i%islandMats.length],[pt[0],.018,pt[1]],[.82,.055,.56]);
+      offsets.forEach((off,j)=>{const pal=palettes[(i*2+j)%palettes.length];addBuilderDecorFlower(pt[0]+off[0],pt[1]+off[1],pal,1.35+((i+j)%3)*.15,i*1.8+j*.55);});
+    });
+    // A few small blue and violet blooms soften the edges of the lawn.
+    [[-4.55,-1.8],[4.5,-1.7],[-4.65,2.4],[.3,4.45]].forEach((pt,i)=>addBuilderDecorFlower(pt[0],pt[1],i%2?["#a9a0ed","#eadbff","#f3cb78"]:["#7dbdd0","#c4eaf0","#f2d47c"],1.32,i*1.2));
+    // Small flowering shrubs add colour at the edges.
+    const shrubMat=[builderMat("#739e70",.9),builderMat("#90b77b",.9),builderMat("#a5c98a",.9)];
+    const shrubs=[[-7.15,-4.4],[-7.0,4.25],[7.1,-1.8],[7.1,3.8],[-4.8,-3.95],[4.85,4.6]];
+    shrubs.forEach((pt,i)=>{const g=new THREE.Group();g.position.set(pt[0],0,pt[1]);builderScene.add(g);for(let j=0;j<3;j++){const a=j*2.1;builderMesh(g,new THREE.SphereGeometry(.48,11,9),shrubMat[(i+j)%shrubMat.length],[Math.cos(a)*.28,.38+(j%2)*.12,Math.sin(a)*.24],[1,.86,1]);}});
+    // Two little ornamental trees create a sense of scale.
+    addBuilderTree(-5.95,-3.95,0);addBuilderTree(5.95,3.45,1);
+    // A tiny wooden garden arch at the far end.
+    const archX=-3.85,archZ=-4.55;
+    addBuilderLine(builderScene,[archX-.62,0,archZ],[archX-.62,1.8,archZ],.075,wood);
+    addBuilderLine(builderScene,[archX+.62,0,archZ],[archX+.62,1.8,archZ],.075,wood);
+    addBuilderLine(builderScene,[archX-.62,1.8,archZ],[archX+.62,1.8,archZ],.075,wood);
+    for(let i=0;i<5;i++){const x=archX-.48+i*.24;addBuilderLine(builderScene,[x,1.78,archZ],[x,2.08,archZ],.018,wood);}
+    // A small pond with stones, lily pads and animated ripples.
+    const pondX=5.05,pondZ=-3.55;
+    const pond=builderMesh(builderScene,new THREE.CircleGeometry(1,40),waterMat,[pondX,.028,pondZ],[1.55,1,.95]);pond.rotation.x=-Math.PI/2;builderWater=pond;
+    for(let i=0;i<18;i++){const a=i/18*Math.PI*2,x=pondX+Math.cos(a)*1.58,z=pondZ+Math.sin(a)*.98;builderMesh(builderScene,new THREE.DodecahedronGeometry(.13+(i%3)*.025,0),i%2?rock:rockLight,[x,.045,z],[1,.7,.82]);}
+    for(let i=0;i<3;i++){const a=i*2.1,leaf=builderMesh(builderScene,new THREE.SphereGeometry(1,12,8),builderMat("#7cae79",.6),[pondX+Math.cos(a)*.48,.065,pondZ+Math.sin(a)*.3],[.28,.025,.19]);leaf.rotation.y=a;}
+    for(let i=0;i<3;i++){const ripple=builderMesh(builderScene,new THREE.TorusGeometry(.22+i*.18,.012,5,32),new THREE.MeshBasicMaterial({color:"#e0ffff",transparent:true,opacity:.35,depthWrite:false}),[pondX+(i-1)*.27,.075,pondZ+(i%2)*.18]);ripple.rotation.x=Math.PI/2;builderRipples.push({mesh:ripple,phase:i*1.9,base:.8+i*.23});}
+    // A little bench tucked beside the path.
+    const benchX=4.35,benchZ=3.25;
+    for(let i=0;i<3;i++)builderMesh(builderScene,new THREE.BoxGeometry(1.18,.09,.17),wood,[benchX,.55,benchZ+(i-1)*.18]);
+    for(const x of [-.48,.48]){addBuilderLine(builderScene,[benchX+x,.08,benchZ-.22],[benchX+x,.55,benchZ-.22],.045,wood);addBuilderLine(builderScene,[benchX+x,.08,benchZ+.22],[benchX+x,.55,benchZ+.22],.045,wood);}
+    builderMesh(builderScene,new THREE.BoxGeometry(1.18,.1,.12),wood,[benchX,1.0,benchZ-.25]);
+    // A few tiny mushrooms in the shady corners.
+    const mushroomStem=builderMat("#f5e9d4",.82),mushroomCap=builderMat("#d98787",.54);
+    for(const pt of [[-5.45,-3.25],[6.3,3.2],[-6.2,3.7]]){builderMesh(builderScene,new THREE.CylinderGeometry(.035,.045,.17,7),mushroomStem,[pt[0],.085,pt[1]]);builderMesh(builderScene,new THREE.SphereGeometry(.13,9,7),mushroomCap,[pt[0],.19,pt[1]],[1,.42,1]);}
+    // Instanced grass blades: a textured meadow without hundreds of draw calls.
+    const bladeGeo=new THREE.ConeGeometry(.025,.18,4),bladeMat=builderMat("#6f9c69",.92),blades=new THREE.InstancedMesh(bladeGeo,bladeMat,260),dummy=new THREE.Object3D();
+    let n=0;for(let i=0;i<260;i++){const a=i*2.39996,r=2.3+(i%13)*.39,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)>7.55||Math.abs(z)>5.2)continue;dummy.position.set(x,.085,z);dummy.rotation.set((Math.random()-.5)*.3,Math.random()*Math.PI*2,(Math.random()-.5)*.35);const q=.7+Math.random()*.8;dummy.scale.set(q,q,q);dummy.updateMatrix();blades.setMatrixAt(n++,dummy.matrix);}blades.count=n;builderScene.add(blades);
+    // Fireflies and two butterflies animate quietly around the garden.
+    for(let i=0;i<18;i++){const mat=new THREE.MeshBasicMaterial({color:i%3===0?"#ffe9a5":i%3===1?"#d7c6ff":"#c9f2d3",transparent:true,opacity:.65});const f=new THREE.Mesh(new THREE.SphereGeometry(.027,7,6),mat);f.userData={x:(Math.random()-.5)*12,z:(Math.random()-.5)*8,phase:i*1.7};builderScene.add(f);builderFireflies.push(f);}
+    addBuilderButterfly(-2.4,-1.8,"#ed8fba",.3);addBuilderButterfly(3.1,1.1,"#9e8bdb",2.2);addBuilderButterfly(4.25,-2.35,"#e8bb67",4.1);
+  }
+  function setupBuilder(){
+    builderScene=new THREE.Scene();builderScene.background=new THREE.Color("#d8e8f3");builderScene.fog=new THREE.Fog("#d8e8f3",18,36);builderCamera=new THREE.PerspectiveCamera(42,1,.1,80);
+    builderRenderer=new THREE.WebGLRenderer({canvas:$("builder3d"),antialias:true,alpha:false,powerPreference:"high-performance"});builderRenderer.setPixelRatio(Math.min(devicePixelRatio,1.7));builderRenderer.shadowMap.enabled=true;builderRenderer.shadowMap.type=THREE.PCFSoftShadowMap;builderRenderer.outputColorSpace=THREE.SRGBColorSpace;builderRenderer.toneMapping=THREE.ACESFilmicToneMapping;builderRenderer.toneMappingExposure=1.12;
+    builderScene.add(new THREE.HemisphereLight("#f7f9e9","#718b60",1.7));const fill=new THREE.DirectionalLight("#fff3d8",1.12);fill.position.set(-5,9,5);builderScene.add(fill);
+    builderSunLight=new THREE.DirectionalLight("#ffe4ac",2.35);builderSunLight.position.set(-4,6,-4);builderSunLight.castShadow=true;builderSunLight.shadow.mapSize.set(1024,1024);builderScene.add(builderSunLight);
+    builderGround=builderMesh(builderScene,new THREE.PlaneGeometry(16,11),builderMat("#91bb7d",.98),[0,0,0]);builderGround.rotation.x=-Math.PI/2;
+    builderMesh(builderScene,new THREE.BoxGeometry(16,.22,11),builderMat("#8ba879",1),[0,-.15,0]);
+    builderSun=new THREE.Group();builderScene.add(builderSun);builderMesh(builderSun,new THREE.SphereGeometry(.38,24,16),new THREE.MeshBasicMaterial({color:"#ffd477"}),null,null);
+    const borderMat=builderMat("#91ae82",.9);for(const side of [-1,1]){builderMesh(builderScene,new THREE.BoxGeometry(16,.12,.12),borderMat,[0,-.02,side*5.48]);builderMesh(builderScene,new THREE.BoxGeometry(.12,.12,11),borderMat,[side*7.98,-.02,0]);}
+    for(let i=0;i<65;i++){const a=i*2.39996,r=2.5+(i%8)*.56,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)>7.5||Math.abs(z)>5.1)continue;const grass=builderMesh(builderScene,new THREE.ConeGeometry(.028,.13+(i%4)*.025,5),builderMat(i%2?"#76986b":"#88a978"),[x,.01,z]);grass.rotation.z=(Math.random()-.5)*.28;}
+    const pebbleMat=builderMat("#d8d4bf",.92);for(let i=0;i<26;i++){const a=i*2.4,r=2.8+(i%3)*.4,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)<7.3&&Math.abs(z)<5)builderMesh(builderScene,new THREE.DodecahedronGeometry(.07+(i%3)*.018,0),pebbleMat,[x,.02,z],[1,.5,.8]);}
+    createBuilderLandscape();
+    builderCameraUpdate();moveBuilderSun(35);resizeBuilder();bindBuilder();restoreBuilderGarden();updateBuilderCount();
+  }
+  function animateBuilder(dt,t){
+    if(!builderRenderer)return;builderSun.position.y=builderSunLight.position.y+Math.sin(t*.55)*.035;
+    builderPlants.forEach(root=>{const kind=root.userData.kind,head=root.userData.head,phase=root.userData.phase;
+      if(kind==="sunflower"){const dx=builderSun.position.x-root.position.x,dz=builderSun.position.z-root.position.z;head.rotation.z+=(THREE.MathUtils.clamp(-dx*.025,-.25,.25)-head.rotation.z)*.025;head.rotation.x+=(THREE.MathUtils.clamp(dz*.018,-.18,.18)-head.rotation.x)*.025;}
+      if(kind==="daisy"){root.rotation.z=Math.sin(t*1.45+phase)*.018;root.userData.petals.forEach(p=>{p.rotation.y=p.userData.angle+Math.sin(t*2.2+p.userData.phase)*.035;});}
+      if(kind==="rose"||kind==="whiteRose"){head.rotation.y=Math.sin(t*.3+phase)*.055;root.userData.petals.forEach(p=>{p.rotation.y=p.userData.angle+Math.sin(t*.48+p.userData.phase)*.035;});}
+      if(kind==="alstroemeria"){head.rotation.y=Math.sin(t*.65+phase)*.06;root.rotation.z=Math.sin(t*1.25+phase)*.025;root.userData.petals.forEach(p=>{p.rotation.z=Math.sin(t*2.1+p.userData.phase)*.045;});}
+      if(kind==="lily"){const open=root.userData.dayOpen??.8;head.rotation.z+=(Math.sin(t*.55+phase)*.04-head.rotation.z)*.035;root.userData.petals.forEach(p=>{p.rotation.z=Math.sin(t*.75+p.userData.phase)*.018+(1-open)*.14;});}
+      if(kind==="peony"){head.rotation.y=Math.sin(t*.28+phase)*.035;root.userData.petals.forEach(p=>{p.rotation.z=Math.sin(t*.62+p.userData.phase)*.045;});}
+      if(kind==="tulip"){const openness=root.userData.dayOpen??.8;root.userData.petals.forEach(p=>{p.scale.y=.24*(.35+.65*openness);p.rotation.z=-Math.cos((p.position.x+p.position.z)*12)*(.15+.28*(1-openness));});}
+    });
+    builderDecorFlowers.forEach(item=>{item.group.rotation.z=Math.sin(t*.9+item.phase)*item.sway;});
+    builderDecorButterflies.forEach(item=>{const time=t*.42+item.phase;item.group.position.set(item.x+Math.sin(time)*.7,1.25+Math.sin(time*2.3)*.33,item.z+Math.cos(time*1.4)*.48);item.group.rotation.y=Math.sin(time)*.55;item.wings.forEach(w=>{w.mesh.rotation.z=w.side*Math.sin(t*15+item.phase)*.85;});});
+    builderFireflies.forEach(f=>{const phase=t*1.4+f.userData.phase;f.position.set(f.userData.x+Math.sin(phase)*.08,.35+(Math.sin(phase*1.7)+1)*.38,f.userData.z+Math.cos(phase)*.08);f.material.opacity=.2+.6*(.5+.5*Math.sin(phase*2.2));});
+    builderRipples.forEach(r=>{const pulse=.85+.17*Math.sin(t*1.6+r.phase);r.mesh.scale.setScalar(r.base*pulse);r.mesh.material.opacity=.18+.18*(.5+.5*Math.sin(t*1.4+r.phase));});
+    if(builderWater)builderWater.position.y=.028+Math.sin(t*1.1)*.008;
+    builderRenderer.render(builderScene,builderCamera);
+  }
+  try{
+    setup();setupBuilder();
+  }catch(err){
+    console.error(err);$('statusText').textContent='Não foi possível iniciar o 3D';
+    loader.innerHTML='<div><strong>Seu navegador não iniciou o 3D</strong>Atualize o navegador e verifique se a aceleração gráfica está ativa.</div>';
+  }
+}
+</script>
+</body>
+</html>
