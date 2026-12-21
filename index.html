@@ -81,6 +81,21 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 .tool.on{background:#edf4e9;border-color:#8ba98b}
 .tool span:first-child{font-size:17px}
 .quote{margin-top:auto;background:#f0f3e9;border-radius:14px;padding:13px 14px;font:italic 14px/1.45 'Playfair Display',serif;color:#5e765e}
+.garden-tabs{display:flex;gap:9px;margin:0 0 17px;padding:5px;background:#e5ecdf;border:1px solid #dbe4d6;border-radius:16px;width:max-content;max-width:100%}
+.garden-tab{border:0;border-radius:11px;padding:11px 17px;background:transparent;color:#657965;font-size:11px;font-weight:700;transition:.2s}
+.garden-tab.active{background:#fffef9;color:#315a40;box-shadow:0 3px 12px #345d4315}
+.builder-viewport{background:linear-gradient(180deg,#dfece1,#c9dbbd 55%,#adc89e)}
+#builder3d{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.builder-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.builder-count{background:#edf3e9;border-radius:12px;padding:10px 12px;color:#5c765e;font-size:11px;font-weight:700}
+.builder-hint{font-size:10px;line-height:1.6;color:#839182;margin-top:8px}
+.build-flower{border:1px solid var(--line);background:#fffefb;border-radius:13px;display:flex;align-items:center;gap:9px;padding:10px;text-align:left;transition:.2s;color:var(--ink);min-width:0}
+.build-flower:hover{transform:translateY(-2px);border-color:#b8cbb5}
+.build-flower.selected{background:#eef4e9;border-color:#769677;box-shadow:inset 0 0 0 1px #769677}
+.build-flower .flowericon{font-size:21px}
+.builder-actions{display:flex;gap:8px;flex-wrap:wrap}
+.builder-actions .btn{flex:1;justify-content:center}
+@media(max-width:580px){.garden-tabs{width:100%}.garden-tab{flex:1;padding:11px 8px;font-size:10px}.builder-actions{width:100%}}
 .quote small{display:block;font:9px 'DM Sans',sans-serif;color:#9aa496;margin-top:4px}
 footer{display:flex;justify-content:space-between;gap:12px;padding:18px 3px 0;color:#9ba797;font-size:9px;letter-spacing:.07em}
 .toast{position:fixed;left:50%;bottom:24px;z-index:9;background:#284b36;color:white;padding:12px 17px;border-radius:30px;font-size:11px;opacity:0;transform:translate(-50%,15px);transition:.25s;pointer-events:none;box-shadow:0 9px 30px #1c372a33}
@@ -96,7 +111,8 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:18px 3px 0;co
 <div class="page">
 <header><div class="brand"><span class="brandmark">✿</span><span>JARDIM VIVO</span></div><div class="headtools"><div><div class="headright">UMA EXPERIÊNCIA BOTÂNICA INTERATIVA · 3D</div><div class="sound-hint">Trilha lo-fi e sons do jardim</div></div><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" title="Ative a música e os efeitos sonoros"><span class="sound-icon" id="soundIcon">♫</span><span id="soundLabel">Ativar som</span></button></div></header>
 <section class="hero"><div><div class="kicker">Um pequeno universo para explorar</div><h1>Não olhe apenas.<br>Entre no jardim.</h1></div><p>Escolha uma espécie, mova a luz e cuide dela. Cada pétala tem volume, cada movimento responde ao seu toque.</p></section>
-<main class="layout">
+<div class="garden-tabs" role="tablist" aria-label="Áreas do Jardim Vivo"><button class="garden-tab active" id="showMainGarden" type="button" role="tab" aria-selected="true">✿ Jardim original</button><button class="garden-tab" id="showBuilderGarden" type="button" role="tab" aria-selected="false">🌱 Meu jardim</button></div>
+<main class="layout" id="mainGarden">
 <section class="stage-card">
 <div class="stagehead"><span class="stage-label">Seu jardim particular</span><span class="status"><i class="dot"></i><span id="statusText">Preparando o mundo 3D</span></span></div>
 <div class="viewport">
@@ -110,7 +126,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:18px 3px 0;co
 <aside class="panel">
 <section><div class="sectionhead"><h2>Escolha sua flor</h2><span class="micro">01 / ESPÉCIES</span></div>
 <div class="flowergrid">
-<button class="flower selected" data-flower="daisy"><span class="flowericon">🌼</span><span><span class="flowername">Margarida</span><span class="flowerdesc">leve e alegre</span></span></button>
+<button class="flower selected" data-flower="daisy"><span class="flowericon">🌼</span><span><span class="flowername">Margarida</span><span class="flowerdesc">solta pólen ao tocar</span></span></button>
 <button class="flower" data-flower="sunflower"><span class="flowericon">🌻</span><span><span class="flowername">Girassol</span><span class="flowerdesc">segue a luz</span></span></button>
 <button class="flower" data-flower="tulip"><span class="flowericon">🌷</span><span><span class="flowername">Tulipa</span><span class="flowerdesc">abre com a luz</span></span></button>
 <button class="flower" data-flower="rose"><span class="flowericon">🌹</span><span><span class="flowername">Rosa</span><span class="flowerdesc">abre em camadas</span></span></button>
@@ -125,6 +141,33 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:18px 3px 0;co
 <button class="tool" id="sparkleBtn"><span>✧</span> Espalhar brilho</button>
 </div></section>
 <div class="quote" id="quote">“Até a flor mais bonita já foi semente.”<small>— um lembrete do jardim</small></div>
+</aside>
+</main>
+<main class="layout" id="builderGarden" style="display:none">
+<section class="stage-card">
+<div class="stagehead"><span class="stage-label">Meu jardim — plante do seu jeito</span><span class="status"><i class="dot"></i><span id="builderStatus">Solo pronto para plantar</span></span></div>
+<div class="viewport builder-viewport">
+<canvas id="builder3d" aria-label="Seu jardim 3D personalizado. Toque ou clique no chão para plantar flores."></canvas>
+<div class="overlaytop"><span class="scene-tag">✧ Jardim livre · 3D</span><span class="drag-hint">Toque no solo para plantar</span></div>
+<div class="overlaybottom"><div><div class="flower-caption">Seu pequeno paraíso</div><div class="caption-sub">cada flor fica onde você plantar</div></div><div class="sunread" id="builderSunRead">☀ Luz suave</div></div>
+</div>
+<div class="stagefoot"><div class="tip" id="builderTip">Escolha uma flor e clique em qualquer ponto da terra. Misture espécies e crie seu próprio desenho.</div><div class="stageactions"><button class="btn" id="undoPlantBtn">↶ Desfazer</button><button class="btn" id="clearPlantsBtn">⌫ Limpar tudo</button></div></div>
+</section>
+<aside class="panel">
+<section><div class="sectionhead"><h2>O que vamos plantar?</h2><span class="micro">01 / ESPÉCIE</span></div>
+<div class="flowergrid">
+<button class="build-flower selected" data-build-flower="daisy"><span class="flowericon">🌼</span><span><span class="flowername">Margarida</span><span class="flowerdesc">pétalas leves ao vento</span></span></button>
+<button class="build-flower" data-build-flower="sunflower"><span class="flowericon">🌻</span><span><span class="flowername">Girassol</span><span class="flowerdesc">acompanha o sol</span></span></button>
+<button class="build-flower" data-build-flower="tulip"><span class="flowericon">🌷</span><span><span class="flowername">Tulipa</span><span class="flowerdesc">abre com a luz</span></span></button>
+<button class="build-flower" data-build-flower="rose"><span class="flowericon">🌹</span><span><span class="flowername">Rosa</span><span class="flowerdesc">floresce em camadas</span></span></button>
+</div>
+<p class="builder-hint">Você pode plantar até 100 flores e misturar as quatro espécies. O jardim fica salvo automaticamente neste navegador.</p>
+</section>
+<div class="rule"></div>
+<section class="control"><div class="controltop"><span>☀ Luz do seu jardim</span><span class="value" id="builderSunValue">manhã</span></div><div class="range"><span>🌅</span><input id="builderSunRange" type="range" min="0" max="100" value="35" aria-label="Mover o sol no jardim criado"><span>🌇</span></div><div class="note">O girassol acompanha a luz e a tulipa abre ou fecha conforme o dia.</div></section>
+<div class="rule"></div>
+<section><div class="sectionhead"><h2>Seu jardim</h2><span class="micro">02 / CRIAÇÃO</span></div><div class="builder-count" id="builderCount">0 flores plantadas</div><div class="builder-actions" style="margin-top:9px"><button class="btn" id="randomPlantBtn">✧ Surpreenda-me</button></div></section>
+<div class="quote" id="builderQuote">“Cada jardim começa com uma pequena escolha.”<small>— seu jardim, suas regras</small></div>
 </aside>
 </main>
 <footer><span>MODELADO COM CURIOSIDADE, LUZ E UM POUCO DE MAGIA</span><span>Respire fundo. Você também está florescendo. ✿</span></footer>
@@ -196,6 +239,24 @@ function initGarden(){
     const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),gain=audioCtx.createGain();src.buffer=buffer;filter.type=filterType||'lowpass';filter.frequency.setValueAtTime(fromFreq||900,audioCtx.currentTime);filter.frequency.linearRampToValueAtTime(toFreq||1200,audioCtx.currentTime+duration);
     gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.linearRampToValueAtTime(volume,audioCtx.currentTime+.06);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);src.connect(filter);filter.connect(gain);gain.connect(sfxBus);src.start();src.stop(audioCtx.currentTime+duration);
   }
+  function waterSound(){
+    if(!audioCtx||!sfxBus)return;
+    const t=audioCtx.currentTime;
+    noiseBurst(.92,.045,'bandpass',2300,620);
+    noiseBurst(.48,.022,'highpass',4200,1700);
+    for(let i=0;i<12;i++){
+      const start=t+.06+i*.075+Math.random()*.035;
+      const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+      osc.type='sine';osc.frequency.setValueAtTime(1050+Math.random()*650,start);osc.frequency.exponentialRampToValueAtTime(420+Math.random()*260,start+.12);
+      filter.type='lowpass';filter.frequency.value=2600;
+      gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.04+Math.random()*.025,start+.012);gain.gain.exponentialRampToValueAtTime(.0001,start+.19+Math.random()*.08);
+      osc.connect(filter);filter.connect(gain);gain.connect(sfxBus);osc.start(start);osc.stop(start+.3);
+    }
+    const bubble=audioCtx.createOscillator(),bg=audioCtx.createGain();
+    bubble.type='sine';bubble.frequency.setValueAtTime(310,t+.12);bubble.frequency.exponentialRampToValueAtTime(165,t+.52);
+    bg.gain.setValueAtTime(.0001,t+.12);bg.gain.exponentialRampToValueAtTime(.024,t+.17);bg.gain.exponentialRampToValueAtTime(.0001,t+.58);
+    bubble.connect(bg);bg.connect(sfxBus);bubble.start(t+.12);bubble.stop(t+.62);
+  }
   function playSfx(type){
     if(!audioEnabled||!ensureAudio())return;const t=audioCtx.currentTime;
     if(type==='bloom-open'){[72,76,79,84].forEach((n,i)=>note(n,t+i*.075,.32,.075,'sine'));}
@@ -204,11 +265,12 @@ function initGarden(){
     else if(type==='flower-sunflower'){[67,74,79].forEach((n,i)=>note(n,t+i*.1,.4,.065,'triangle'));}
     else if(type==='flower-tulip'){[76,80,83].forEach((n,i)=>note(n,t+i*.11,.4,.05,'sine'));}
     else if(type==='flower-rose'){[72,75,79,84].forEach((n,i)=>note(n,t+i*.09,.46,.052,'sine'));}
-    else if(type==='water'){noiseBurst(.34,.075,'lowpass',1500,430);[84,91,96].forEach((n,i)=>note(n,t+.08+i*.12,.24,.045,'sine'));}
+    else if(type==='water'){waterSound();}
     else if(type==='wind'){noiseBurst(.8,.07,'lowpass',230,1250);}
     else if(type==='butterfly'){[88,93,91,96,100].forEach((n,i)=>note(n,t+i*.13,.2,.035,'sine'));}
     else if(type==='sparkle'){[84,88,91,96,100].forEach((n,i)=>note(n,t+i*.075,.55,.048,'sine'));}
     else if(type==='sun'){note(88,t,.16,.022,'sine');}
+    else if(type==='plant'){[60,67,72].forEach((n,i)=>note(n,t+i*.065,.22,.042,'sine'));}
     else if(type==='reset'){[60,64,67].forEach((n,i)=>note(n,t+i*.1,.55,.04,'sine'));}
   }
   document.addEventListener('pointerdown',e=>{if(!audioEnabled&&!e.target.closest('#soundToggle'))unlockAudio();},true);
@@ -300,8 +362,8 @@ function initGarden(){
     }
     // The flower head sits on the top of the stem; petals radiate around this local origin.
     $('flowerCaption').textContent=s.caption;$('flowerCaptionSub').textContent=s.sub;
-    const tips={daisy:'Margaridas balançam suavemente e suas pétalas acompanham a brisa.',sunflower:'O girassol gira a face para seguir o sol ao longo do céu.',tulip:'A tulipa abre ao receber luz e recolhe as pétalas quando o sol se põe.',rose:'A rosa desabrocha em espiral, revelando suas camadas aos poucos.'};
-    const sunTips={daisy:'A luz aquece o jardim; a margarida dança com o vento.',sunflower:'Mova o sol: o girassol inclina a cabeça para acompanhar a luz.',tulip:'Leve o sol para o alto para abrir a tulipa; ao entardecer ela se fecha.',rose:'A rosa revela suas pétalas em camadas, como uma florada lenta.'};
+    const tips={daisy:'Toque nas pétalas para espalhar pólen dourado; a margarida também dança com a brisa.',sunflower:'O girassol gira a face para seguir o sol ao longo do céu.',tulip:'A tulipa abre ao receber luz e recolhe as pétalas quando o sol se põe.',rose:'A rosa desabrocha em espiral, revelando suas camadas aos poucos.'};
+    const sunTips={daisy:'Toque na margarida para soltar uma nuvem de pólen dourado.',sunflower:'Mova o sol: o girassol inclina a cabeça para acompanhar a luz.',tulip:'Leve o sol para o alto para abrir a tulipa; ao entardecer ela se fecha.',rose:'A rosa revela suas pétalas em camadas, como uma florada lenta.'};
     $('tip').textContent=tips[kind];$('sunNote').textContent=sunTips[kind];
     document.querySelectorAll('.flower').forEach(b=>b.classList.toggle('selected',b.dataset.flower===kind));
     animateBloom(true);
@@ -436,7 +498,22 @@ function initGarden(){
     setTimeout(()=>{scene.remove(group);group.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});},3500);
     group.userData.sparkle=true;scene.userData.sparkleGroups??=[];scene.userData.sparkleGroups.push(group);notify('Pequenos pontos de luz dançam no ar. ✨');
   }
+  function addPollenBurst(){
+    if(kind!=='daisy'||!scene||!head)return;
+    const group=new THREE.Group(),origin=new THREE.Vector3();head.getWorldPosition(origin);group.position.copy(origin);scene.add(group);
+    const material=new THREE.MeshBasicMaterial({color:"#f7d46b",transparent:true,opacity:.95});
+    const geometry=new THREE.SphereGeometry(.026,7,6);
+    for(let i=0;i<30;i++){
+      const m=new THREE.Mesh(geometry,material);
+      m.position.set((Math.random()-.5)*.45,(Math.random()-.5)*.18,(Math.random()-.5)*.45);
+      m.userData.velocity=new THREE.Vector3((Math.random()-.5)*.95,.45+Math.random()*.9,(Math.random()-.5)*.95);
+      group.add(m);
+    }
+    scene.userData.pollenGroups??=[];scene.userData.pollenGroups.push({group,age:0});
+  }
   function bindControls(){
+    $('bloomBtn').addEventListener('click',()=>{requestAnimationFrame(()=>{if(kind==='daisy'&&bloomed)addPollenBurst();});});
+    canvas.addEventListener('click',e=>{if(kind!=='daisy'||!bloomed)return;const rect=canvas.getBoundingClientRect(),ray=new THREE.Raycaster(),m=new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1,-((e.clientY-rect.top)/rect.height)*2+1);ray.setFromCamera(m,camera);const p=new THREE.Vector3();head.getWorldPosition(p);p.project(camera);const x=(p.x*.5+.5)*rect.width,y=(-p.y*.5+.5)*rect.height;if(Math.hypot(e.clientX-rect.left-x,e.clientY-rect.top-y)<145)addPollenBurst();});
     document.querySelectorAll('.flower').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.flower;rebuildFlower();moveSun(Number($('sunRange').value));playSfx('flower-'+kind);notify(specs[kind].caption+' escolhida. '+specs[kind].sub+'.');}));
     $('soundToggle').addEventListener('click',toggleAudio);
     $('sunRange').addEventListener('input',e=>moveSun(Number(e.target.value)));
@@ -498,14 +575,107 @@ function initGarden(){
       butterfly.wings.forEach((w,i)=>w.rotation.y=Math.sin(t*18+i*Math.PI)*.8);
       if(butterfly.age>14){scene.remove(b);butterfly=null;}
     }
+    if(scene.userData.pollenGroups){
+      scene.userData.pollenGroups=scene.userData.pollenGroups.filter(item=>{item.age+=dt;item.group.children.forEach(m=>{m.position.addScaledVector(m.userData.velocity,dt);m.userData.velocity.y-=.42*dt;m.material.opacity=Math.max(0,1-item.age/2.2);});if(item.age>2.2){scene.remove(item.group);return false;}return true;});
+    }
+    if(scene.userData.pollenGroups){
+      scene.userData.pollenGroups=scene.userData.pollenGroups.filter(item=>{item.age+=dt;item.group.children.forEach(m=>{m.position.addScaledVector(m.userData.velocity,dt);m.userData.velocity.y-=.42*dt;m.material.opacity=Math.max(0,1-item.age/2.2);});if(item.age>2.2){scene.remove(item.group);return false;}return true;});
+    }
     if(scene.userData.sparkleGroups){
       scene.userData.sparkleGroups=scene.userData.sparkleGroups.filter(g=>g.parent);
       for(const g of scene.userData.sparkleGroups)g.children.forEach(m=>{m.position.y+=Math.sin(t*2+m.userData.phase)*.002;m.material.opacity=.45+.45*Math.sin(t*3+m.userData.phase);});
     }
     renderer.render(scene,camera);
+    animateBuilder(dt,t);
+  }
+  let builderScene,builderCamera,builderRenderer,builderGround,builderSun,builderSunLight,builderPlants=[],builderSelected="daisy",builderSunValue=35;
+  let builderStart=null,builderDragging=false,builderLastX=0,builderLastY=0,builderYaw=0,builderPitch=.9,builderRadius=11.8;
+  const buildSpec={
+    daisy:{height:.72,petals:12,layers:1,petal:"#fffdf2",center:"#e8b94f",size:.22,desc:"Margarida"},
+    sunflower:{height:1.02,petals:18,layers:2,petal:"#f4bd3e",center:"#71452a",size:.28,desc:"Girassol"},
+    tulip:{height:.82,petals:6,layers:1,petal:"#e9828d",center:"#e4b55f",size:.2,desc:"Tulipa"},
+    rose:{height:.78,petals:9,layers:3,petal:"#d7677a",center:"#944052",size:.19,desc:"Rosa"}
+  };
+  function builderMat(color,roughness){return new THREE.MeshStandardMaterial({color,roughness:roughness??.7});}
+  function builderMesh(parent,geometry,material,pos,scale){const m=new THREE.Mesh(geometry,material);if(pos)m.position.set(...pos);if(scale)m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
+  function resizeBuilder(){if(!builderRenderer)return;const c=$("builder3d"),w=c.clientWidth||760,h=c.clientHeight||440;builderRenderer.setSize(w,h,false);builderCamera.aspect=w/h;builderCamera.updateProjectionMatrix();}
+  function builderCameraUpdate(){const target=new THREE.Vector3(0,.15,0);builderCamera.position.set(target.x+builderRadius*Math.sin(builderYaw)*Math.cos(builderPitch),target.y+builderRadius*Math.sin(builderPitch),target.z+builderRadius*Math.cos(builderYaw)*Math.cos(builderPitch));builderCamera.lookAt(target);}
+  function moveBuilderSun(value){
+    builderSunValue=Number(value);const t=builderSunValue/100,angle=(t-.5)*1.75;
+    builderSun.position.set(Math.sin(angle)*7,5.4+Math.sin(t*Math.PI)*1.6,-4.6);builderSunLight.position.copy(builderSun.position);builderSunLight.intensity=2.1+Math.sin(t*Math.PI)*1.25;
+    $("builderSunValue").textContent=t<.32?"amanhecer":t<.68?"meio do dia":"entardecer";$("builderSunRead").textContent="☀ "+(t<.32?"Luz da manhã":t<.68?"Sol alto":"Luz dourada");
+    builderPlants.forEach(item=>{if(item.userData.kind==="tulip")item.userData.dayOpen=.18+.82*Math.sin(t*Math.PI);});
+  }
+  function setBuilderSpecies(kind){builderSelected=kind;document.querySelectorAll(".build-flower").forEach(b=>b.classList.toggle("selected",b.dataset.buildFlower===kind));$("builderTip").textContent="Selecionado: "+buildSpec[kind].desc+". Toque em qualquer ponto da terra para plantar; você pode misturar todas as espécies.";$("builderStatus").textContent=buildSpec[kind].desc+" selecionada";}
+  function updateBuilderCount(){const n=builderPlants.length;$("builderCount").textContent=n+" "+(n===1?"flor plantada":"flores plantadas");}
+  function saveBuilderGarden(){try{localStorage.setItem("jardimVivoGardenV1",JSON.stringify(builderPlants.map(root=>({kind:root.userData.kind,x:root.position.x,z:root.position.z}))));}catch(err){console.warn("Não foi possível salvar o jardim neste navegador.",err);}}
+  function restoreBuilderGarden(){try{const saved=JSON.parse(localStorage.getItem("jardimVivoGardenV1")||"[]");if(Array.isArray(saved)){saved.slice(0,100).forEach(item=>{if(item&&buildSpec[item.kind]&&Number.isFinite(item.x)&&Number.isFinite(item.z))addBuilderFlower(item.kind,THREE.MathUtils.clamp(item.x,-7.4,7.4),THREE.MathUtils.clamp(item.z,-5.1,5.1),true);});}}catch(err){console.warn("O jardim salvo não pôde ser restaurado.",err);}}
+  function addBuilderFlower(kind,x,z,quiet){
+    if(builderPlants.length>=100){notify("Seu jardim já tem 100 flores. Remova algumas para continuar.");return;}
+    const spec=buildSpec[kind],root=new THREE.Group();root.position.set(x,.025,z);builderScene.add(root);
+    builderMesh(root,new THREE.CylinderGeometry(.023,.043,spec.height,9),builderMat("#477a4e"),[0,spec.height/2,0]);
+    for(const side of [-1,1]){const leaf=builderMesh(root,new THREE.SphereGeometry(1,12,8),builderMat(side<0?"#639568":"#79a979"),[side*.18,spec.height*.42,0],[.24,.045,.095]);leaf.rotation.z=side*.38;leaf.rotation.y=side*.35;}
+    const head=new THREE.Group();head.position.y=spec.height;root.add(head);const petals=[];
+    if(kind==="tulip"){
+      for(let i=0;i<6;i++){const a=i*Math.PI/3,petal=builderMesh(head,new THREE.SphereGeometry(1,14,10),builderMat(["#e9828d","#d96f7e","#f0a0a1"][i%3],.42),[Math.cos(a)*.105,.12,Math.sin(a)*.105],[.105,.24,.09]);petal.rotation.z=-Math.cos(a)*.32;petal.rotation.x=Math.sin(a)*.32;petals.push(petal);}
+    }else{
+      for(let layer=0;layer<spec.layers;layer++){const count=layer===0?spec.petals:Math.max(7,Math.floor(spec.petals*.72));for(let i=0;i<count;i++){
+        const angle=i/count*Math.PI*2+layer*.22,r=layer===0?spec.size*.58:spec.size*.36,len=layer===0?spec.size:spec.size*.78;
+        const color=kind==="sunflower"?(layer?"#f6cf62":"#edaa2f"):kind==="rose"?(layer===0?"#d7677a":layer===1?"#e98291":"#f2a4aa"):(i%2?"#fffdf0":"#f6f0da");
+        const petal=builderMesh(head,new THREE.SphereGeometry(1,14,9),builderMat(color,.43),[Math.cos(angle)*r,.07+layer*.035,Math.sin(angle)*r],[len,.055,len*.54]);
+        petal.userData.angle=angle;petal.userData.phase=i*.8+layer*1.7;petal.userData.layer=layer;petals.push(petal);
+      }}
+    }
+    const centerSize=kind==="sunflower"?.17:kind==="daisy"?.115:kind==="rose"?.105:.085;
+    builderMesh(head,new THREE.SphereGeometry(1,18,12),builderMat(spec.center,.8),[0,.12,0],[centerSize,.075,centerSize]);
+    if(kind==="sunflower"){const seedMat=builderMat("#3e3027",.95);for(let i=0;i<55;i++){const rr=Math.sqrt(i/55)*centerSize*.9,ang=i*2.399;builderMesh(head,new THREE.SphereGeometry(.012,6,5),seedMat,[Math.cos(ang)*rr,.19,Math.sin(ang)*rr],[1,.5,1]);}}
+    if(kind==="daisy"){for(let i=0;i<5;i++)builderMesh(head,new THREE.SphereGeometry(.018,6,5),builderMat("#f4d875"),[Math.cos(i*1.25)*.13,.19,Math.sin(i*1.25)*.13],[1,.7,1]);}
+    root.userData.kind=kind;root.userData.head=head;root.userData.petals=petals;root.userData.phase=Math.random()*Math.PI*2;root.userData.baseHeight=spec.height;builderPlants.push(root);updateBuilderCount();if(!quiet)playSfx("plant");saveBuilderGarden();
+    const lines={daisy:"“Uma margarida nova trouxe um pouco de alegria.”",sunflower:"“Mais um rostinho virado para o sol.”",tulip:"“Um toque de cor para a sua paisagem.”",rose:"“A beleza também cresce em camadas.”"};$("builderQuote").innerHTML=lines[kind]+"<small>— seu jardim, suas regras</small>";
+  }
+  function disposeBuilderPlant(root){root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});builderScene.remove(root);}
+  function builderPlantAt(clientX,clientY){
+    const rect=$("builder3d").getBoundingClientRect(),mouse=new THREE.Vector2(((clientX-rect.left)/rect.width)*2-1,-((clientY-rect.top)/rect.height)*2+1),ray=new THREE.Raycaster();ray.setFromCamera(mouse,builderCamera);
+    const hit=ray.intersectObject(builderGround,false)[0];if(!hit)return;const x=THREE.MathUtils.clamp(hit.point.x,-7.4,7.4),z=THREE.MathUtils.clamp(hit.point.z,-5.1,5.1);addBuilderFlower(builderSelected,x,z);
+  }
+  function updateBuilderView(){const on=$("builderGarden").style.display!=="none";$("showMainGarden").classList.toggle("active",!on);$("showBuilderGarden").classList.toggle("active",on);$("showMainGarden").setAttribute("aria-selected",String(!on));$("showBuilderGarden").setAttribute("aria-selected",String(on));if(on){resizeBuilder();builderCameraUpdate();}}
+  function bindBuilder(){
+    $("showMainGarden").addEventListener("click",()=>{$("mainGarden").style.display="";$("builderGarden").style.display="none";updateBuilderView();});
+    $("showBuilderGarden").addEventListener("click",()=>{$("mainGarden").style.display="none";$("builderGarden").style.display="";updateBuilderView();});
+    document.querySelectorAll(".build-flower").forEach(b=>b.addEventListener("click",()=>{setBuilderSpecies(b.dataset.buildFlower);playSfx("flower-"+b.dataset.buildFlower);}));
+    $("builderSunRange").addEventListener("input",e=>moveBuilderSun(e.target.value));
+    $("undoPlantBtn").addEventListener("click",()=>{const root=builderPlants.pop();if(root)disposeBuilderPlant(root);updateBuilderCount();saveBuilderGarden();notify(root?"Última flor removida.":"Ainda não há flores para desfazer.");playSfx("reset");});
+    $("clearPlantsBtn").addEventListener("click",()=>{builderPlants.splice(0).forEach(disposeBuilderPlant);updateBuilderCount();saveBuilderGarden();$("builderQuote").innerHTML="“Toda paisagem começa com espaço para florescer.”<small>— seu jardim, suas regras</small>";notify("Seu jardim está vazio, pronto para um novo começo.");playSfx("reset");});
+    $("randomPlantBtn").addEventListener("click",()=>{const kinds=Object.keys(buildSpec),kind=kinds[Math.floor(Math.random()*kinds.length)];setBuilderSpecies(kind);addBuilderFlower(kind,(Math.random()-.5)*12,(Math.random()-.5)*8);});
+    const c=$("builder3d");c.addEventListener("pointerdown",e=>{builderDragging=false;builderStart={x:e.clientX,y:e.clientY};builderLastX=e.clientX;builderLastY=e.clientY;c.setPointerCapture(e.pointerId);});
+    c.addEventListener("pointermove",e=>{if(!builderStart)return;const dx=e.clientX-builderLastX,dy=e.clientY-builderLastY;if(Math.abs(e.clientX-builderStart.x)+Math.abs(e.clientY-builderStart.y)>9)builderDragging=true;if(builderDragging){builderYaw-=dx*.005;builderPitch=THREE.MathUtils.clamp(builderPitch+dy*.003,.38,1.28);builderCameraUpdate();}builderLastX=e.clientX;builderLastY=e.clientY;});
+    c.addEventListener("pointerup",e=>{if(builderStart&&!builderDragging)builderPlantAt(e.clientX,e.clientY);builderStart=null;builderDragging=false;});c.addEventListener("pointercancel",()=>{builderStart=null;builderDragging=false;});
+    c.addEventListener("wheel",e=>{e.preventDefault();builderRadius=THREE.MathUtils.clamp(builderRadius+e.deltaY*.01,8,19);builderCameraUpdate();},{passive:false});
+  }
+  function setupBuilder(){
+    builderScene=new THREE.Scene();builderScene.background=new THREE.Color("#dce9dd");builderScene.fog=new THREE.Fog("#dce9dd",16,32);builderCamera=new THREE.PerspectiveCamera(42,1,.1,80);
+    builderRenderer=new THREE.WebGLRenderer({canvas:$("builder3d"),antialias:true,alpha:false,powerPreference:"high-performance"});builderRenderer.setPixelRatio(Math.min(devicePixelRatio,1.7));builderRenderer.shadowMap.enabled=true;builderRenderer.shadowMap.type=THREE.PCFSoftShadowMap;builderRenderer.outputColorSpace=THREE.SRGBColorSpace;builderRenderer.toneMapping=THREE.ACESFilmicToneMapping;builderRenderer.toneMappingExposure=1.12;
+    builderScene.add(new THREE.HemisphereLight("#f7f9e9","#82966f",2.25));const fill=new THREE.DirectionalLight("#fff3d8",1.4);fill.position.set(-5,9,5);builderScene.add(fill);
+    builderSunLight=new THREE.DirectionalLight("#ffe4ac",2.7);builderSunLight.position.set(-4,6,-4);builderSunLight.castShadow=true;builderSunLight.shadow.mapSize.set(1024,1024);builderScene.add(builderSunLight);
+    builderGround=builderMesh(builderScene,new THREE.PlaneGeometry(16,11),builderMat("#b7cfaa",.98),[0,0,0]);builderGround.rotation.x=-Math.PI/2;
+    builderMesh(builderScene,new THREE.BoxGeometry(16,.22,11),builderMat("#8ba879",1),[0,-.15,0]);
+    builderSun=new THREE.Group();builderScene.add(builderSun);builderMesh(builderSun,new THREE.SphereGeometry(.38,24,16),new THREE.MeshBasicMaterial({color:"#ffd477"}),null,null);
+    const borderMat=builderMat("#91ae82",.9);for(const side of [-1,1]){builderMesh(builderScene,new THREE.BoxGeometry(16,.12,.12),borderMat,[0,-.02,side*5.48]);builderMesh(builderScene,new THREE.BoxGeometry(.12,.12,11),borderMat,[side*7.98,-.02,0]);}
+    for(let i=0;i<65;i++){const a=i*2.39996,r=2.5+(i%8)*.56,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)>7.5||Math.abs(z)>5.1)continue;const grass=builderMesh(builderScene,new THREE.ConeGeometry(.028,.13+(i%4)*.025,5),builderMat(i%2?"#76986b":"#88a978"),[x,.01,z]);grass.rotation.z=(Math.random()-.5)*.28;}
+    const pebbleMat=builderMat("#d8d4bf",.92);for(let i=0;i<26;i++){const a=i*2.4,r=2.8+(i%3)*.4,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)<7.3&&Math.abs(z)<5)builderMesh(builderScene,new THREE.DodecahedronGeometry(.07+(i%3)*.018,0),pebbleMat,[x,.02,z],[1,.5,.8]);}
+    builderCameraUpdate();moveBuilderSun(35);resizeBuilder();bindBuilder();restoreBuilderGarden();updateBuilderCount();
+  }
+  function animateBuilder(dt,t){
+    if(!builderRenderer)return;builderSun.position.y=builderSunLight.position.y+Math.sin(t*.55)*.035;
+    builderPlants.forEach(root=>{const kind=root.userData.kind,head=root.userData.head,phase=root.userData.phase;
+      if(kind==="sunflower"){const dx=builderSun.position.x-root.position.x,dz=builderSun.position.z-root.position.z;head.rotation.z+=(THREE.MathUtils.clamp(-dx*.025,-.25,.25)-head.rotation.z)*.025;head.rotation.x+=(THREE.MathUtils.clamp(dz*.018,-.18,.18)-head.rotation.x)*.025;}
+      if(kind==="daisy"){root.rotation.z=Math.sin(t*1.45+phase)*.018;root.userData.petals.forEach(p=>{p.rotation.y=p.userData.angle+Math.sin(t*2.2+p.userData.phase)*.035;});}
+      if(kind==="rose"){head.rotation.y=Math.sin(t*.3+phase)*.055;root.userData.petals.forEach(p=>{p.rotation.y=p.userData.angle+Math.sin(t*.48+p.userData.phase)*.035;});}
+      if(kind==="tulip"){const openness=root.userData.dayOpen??.8;root.userData.petals.forEach(p=>{p.scale.y=.24*(.35+.65*openness);p.rotation.z=-Math.cos((p.position.x+p.position.z)*12)*(.15+.28*(1-openness));});}
+    });builderRenderer.render(builderScene,builderCamera);
   }
   try{
-    setup();
+    setup();setupBuilder();
   }catch(err){
     console.error(err);$('statusText').textContent='Não foi possível iniciar o 3D';
     loader.innerHTML='<div><strong>Seu navegador não iniciou o 3D</strong>Atualize o navegador e verifique se a aceleração gráfica está ativa.</div>';
