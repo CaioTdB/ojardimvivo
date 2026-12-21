@@ -48,3 +48,11 @@ A identidade visual usa degradês suaves em rosa, lavanda, pêssego e verde, com
 - Navegador moderno com WebGL.
 - Internet para carregar o Three.js r160 do CDN público.
 - Não requer servidor próprio, instalação nem computador ligado para abrir o link.
+
+
+## Visitantes e flores do jardim principal
+
+- Ao escolher uma espécie, as 14 flores pequenas ao redor da flor principal mudam para a mesma família de cores e formato.
+- As flores menores têm três escalas visuais, continuam discretas em relação à flor central e podem ser tocadas para florescer e soltar partículas de pólen.
+- Uma abelha, um beija-flor e uma borboleta visitam continuamente a flor principal e as flores menores, com movimentos de aproximação e pequenas partículas que representam a polinização.
+- Os três visitantes aparecem juntos, sem precisar ativar ferramentas separadas.
