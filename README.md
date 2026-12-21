@@ -19,13 +19,17 @@ A experiência inicial continua preservada: uma flor em destaque, luz do sol e p
 - Peônia: muitas pétalas onduladas em tons de rosa e lilás.
 
 ### Meu jardim
-Um segundo cenário 3D para criar uma composição diversa.
+Um cenário 3D mais vivo para criar uma composição diversa.
 
 - Plante até 100 flores clicando ou tocando no solo.
 - Misture as oito espécies no mesmo jardim.
-- Gire a câmera arrastando e aproxime/afaste com scroll ou gesto de pinça.
-- Mova o sol para observar os girassóis, tulipas e lírios reagirem.
-- Use **Desfazer** para remover a última flor ou **Limpar tudo** para recomeçar.
+- O cenário vem com ilhas de flores silvestres, canteiros laterais e gramado com variação.
+- Caminho sinuoso de pedras, arco de madeira, árvores ornamentais, arbustos, banco e pequenos cogumelos.
+- Lago ornamental com folhas flutuantes e ondulações animadas.
+- Borboletas voam entre os canteiros e vaga-lumes piscam pelo jardim.
+- Arraste para girar a câmera e aproxime/afaste com scroll ou gesto de pinça.
+- Mova o sol para ver girassóis, tulipas e lírios reagirem.
+- **Desfazer** remove a última flor que você plantou; **Limpar tudo** remove só as flores criadas pelo visitante. Os elementos decorativos permanecem.
 - O jardim é salvo automaticamente no armazenamento local do navegador/dispositivo e continua lá após atualizar a página.
 - O jardim salvo é específico daquele navegador/dispositivo; não sincroniza automaticamente entre aparelhos.
 
@@ -33,17 +37,13 @@ Um segundo cenário 3D para criar uma composição diversa.
 
 A trilha lo-fi original é sintetizada no navegador com Web Audio API.
 
-Há sons específicos para:
-- Flores e pétalas.
-- Água ao regar.
-- Vento.
-- Borboletas, com pequenos sons de asas enquanto visitam o jardim.
-- Brilhos e partículas luminosas.
-- Plantio e seleção das espécies.
+Há sons próprios para flores, pétalas, água ao regar, vento, borboletas, brilhos e plantio. As borboletas têm pequenos sons de asas durante a visita.
 
 Por segurança, o navegador exige uma interação antes de reproduzir áudio. O som começa no primeiro toque/clique no jardim ou pelo botão **Ativar som**; o mesmo botão desliga música e efeitos.
 
-## Requisitos técnicos
+## Visual e compatibilidade
+
+A identidade visual usa degradês suaves em rosa, lavanda, pêssego e verde, com flores e estrelas discretas nas bordas. A decoração se adapta a desktop e celular.
 
 - Navegador moderno com WebGL.
 - Internet para carregar o Three.js r160 do CDN público.
