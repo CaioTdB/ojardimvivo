@@ -445,6 +445,7 @@ function initGarden(){
       addMesh(group,new THREE.CylinderGeometry(.026,.042,stemH,8),green,[0,stemH/2,0],null,false);miniHitTargets.push(group.children[group.children.length-1]);
       for(const side of [-1,1]){const leaf=addMesh(group,new THREE.SphereGeometry(1,10,7),leafMat,[side*.14,stemH*.45,0],[.20,.045,.085],false);leaf.rotation.z=side*.4;miniHitTargets.push(leaf);}
       const bloom=new THREE.Group();bloom.position.y=stemH;group.add(bloom);
+      const touchArea=addMesh(group,new THREE.SphereGeometry(.42,12,8),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}),[0,stemH,0],[1.15,.9,1.15],false);miniHitTargets.push(touchArea);
       const petalCount=kind==="sunflower"?12:kind==="peony"?12:kind==="tulip"?6:kind==="lily"?6:kind==="alstroemeria"?6:kind==="rose"||kind==="whiteRose"?10:9;
       for(let layer=0;layer<(kind==="rose"||kind==="whiteRose"||kind==="peony"?2:1);layer++){
         const n=layer?Math.max(5,Math.floor(petalCount*.65)):petalCount;
