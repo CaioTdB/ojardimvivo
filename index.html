@@ -130,6 +130,10 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:18px 3px 0;co
 <button class="flower" data-flower="sunflower"><span class="flowericon">🌻</span><span><span class="flowername">Girassol</span><span class="flowerdesc">segue a luz</span></span></button>
 <button class="flower" data-flower="tulip"><span class="flowericon">🌷</span><span><span class="flowername">Tulipa</span><span class="flowerdesc">abre com a luz</span></span></button>
 <button class="flower" data-flower="rose"><span class="flowericon">🌹</span><span><span class="flowername">Rosa</span><span class="flowerdesc">abre em camadas</span></span></button>
+<button class="flower" data-flower="alstroemeria"><span class="flowericon">🌺</span><span><span class="flowername">Astromélia</span><span class="flowerdesc">pétalas pintadas · lírio-dos-incas</span></span></button>
+<button class="flower" data-flower="whiteRose"><span class="flowericon">🤍</span><span><span class="flowername">Rosa branca</span><span class="flowerdesc">abre em espiral suave</span></span></button>
+<button class="flower" data-flower="lily"><span class="flowericon">⚜️</span><span><span class="flowername">Lírio oriental</span><span class="flowerdesc">abre em forma de estrela</span></span></button>
+<button class="flower" data-flower="peony"><span class="flowericon">🪷</span><span><span class="flowername">Peônia</span><span class="flowerdesc">camadas fofas e onduladas</span></span></button>
 </div></section>
 <div class="rule"></div>
 <section class="control"><div class="controltop"><span>☀ Movimento do sol</span><span class="value" id="sunValue">manhã suave</span></div><div class="range"><span>🌅</span><input id="sunRange" type="range" min="0" max="100" value="24" aria-label="Mover o sol pelo céu"><span>🌇</span></div><div class="note" id="sunNote">Acompanhe a luz. O girassol se inclina em direção ao sol.</div></section>
@@ -160,6 +164,10 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:18px 3px 0;co
 <button class="build-flower" data-build-flower="sunflower"><span class="flowericon">🌻</span><span><span class="flowername">Girassol</span><span class="flowerdesc">acompanha o sol</span></span></button>
 <button class="build-flower" data-build-flower="tulip"><span class="flowericon">🌷</span><span><span class="flowername">Tulipa</span><span class="flowerdesc">abre com a luz</span></span></button>
 <button class="build-flower" data-build-flower="rose"><span class="flowericon">🌹</span><span><span class="flowername">Rosa</span><span class="flowerdesc">floresce em camadas</span></span></button>
+<button class="build-flower" data-build-flower="alstroemeria"><span class="flowericon">🌺</span><span><span class="flowername">Astromélia</span><span class="flowerdesc">pétalas pintadas</span></span></button>
+<button class="build-flower" data-build-flower="whiteRose"><span class="flowericon">🤍</span><span><span class="flowername">Rosa branca</span><span class="flowerdesc">espiral delicada</span></span></button>
+<button class="build-flower" data-build-flower="lily"><span class="flowericon">⚜️</span><span><span class="flowername">Lírio oriental</span><span class="flowerdesc">estrela perfumada</span></span></button>
+<button class="build-flower" data-build-flower="peony"><span class="flowericon">🪷</span><span><span class="flowername">Peônia</span><span class="flowerdesc">camadas onduladas</span></span></button>
 </div>
 <p class="builder-hint">Você pode plantar até 100 flores e misturar as quatro espécies. O jardim fica salvo automaticamente neste navegador.</p>
 </section>
@@ -205,7 +213,11 @@ function initGarden(){
     daisy:{caption:'Margarida',sub:'suas pétalas dançam com a brisa',petals:14,layers:1,len:1.02,width:.36,colors:['#fffdf0','#f7f1d9'],center:'#eab94d',core:.30,lift:.38},
     sunflower:{caption:'Girassol',sub:'vira sua face para acompanhar o sol',petals:20,layers:2,len:1.02,width:.31,colors:['#f7c34e','#e8a92f','#ffdc70'],center:'#71452a',core:.49,lift:.3},
     tulip:{caption:'Tulipa',sub:'abre ao sol e se recolhe ao entardecer',petals:6,layers:1,len:.88,width:.43,colors:['#e9848c','#d96e7b','#f2a6a4'],center:'#e2ba62',core:.13,lift:1.08},
-    rose:{caption:'Rosa',sub:'desabrocha devagar, pétala por pétala',petals:8,layers:3,len:.78,width:.42,colors:['#d86b7c','#c95268','#ee9aa0'],center:'#8e3f50',core:.2,lift:.68}
+    rose:{caption:'Rosa',sub:'desabrocha devagar, pétala por pétala',petals:8,layers:3,len:.78,width:.42,colors:['#d86b7c','#c95268','#ee9aa0'],center:'#8e3f50',core:.2,lift:.68},
+    alstroemeria:{caption:'Astromélia',sub:'pétalas coral e magenta com pintinhas douradas — também chamada lírio-dos-incas',petals:6,layers:1,len:.91,width:.36,colors:['#f27d83','#d95083','#ffb18b','#f6c65a'],center:'#e5b84c',core:.14,lift:.52},
+    whiteRose:{caption:'Rosa branca',sub:'abre em espiral, do marfim ao branco perolado',petals:9,layers:4,len:.79,width:.43,colors:['#fffefb','#f8f5ee','#f2eee5','#fffdf8'],center:'#e9d49d',core:.17,lift:.74},
+    lily:{caption:'Lírio oriental',sub:'seis pétalas se abrem como uma estrela sob a luz',petals:6,layers:1,len:1.1,width:.43,colors:['#fff5e9','#f9c7d8','#f3a8c2','#fffaf0'],center:'#e9b94f',core:.12,lift:.78},
+    peony:{caption:'Peônia',sub:'uma nuvem de pétalas rosadas ondula lentamente',petals:18,layers:4,len:.77,width:.48,colors:['#ed9bad','#d97698','#f3b8c0','#c77da7','#f8c9c9'],center:'#e9c16c',core:.12,lift:.45}
   };
 
   const quotePool=[
@@ -257,6 +269,19 @@ function initGarden(){
     bg.gain.setValueAtTime(.0001,t+.12);bg.gain.exponentialRampToValueAtTime(.024,t+.17);bg.gain.exponentialRampToValueAtTime(.0001,t+.58);
     bubble.connect(bg);bg.connect(sfxBus);bubble.start(t+.12);bubble.stop(t+.62);
   }
+  function windSound(){
+    noiseBurst(.95,.052,'lowpass',260,1250);noiseBurst(.72,.02,'bandpass',900,2600);
+    const t=audioCtx.currentTime;note(48,t,.72,.012,'triangle');
+  }
+  function butterflySound(){
+    const t=audioCtx.currentTime;noiseBurst(.16,.018,'bandpass',2400,5200);
+    [88,95,91,98,100].forEach((n,i)=>note(n,t+i*.115,.19,.042,'sine'));
+    [103,107].forEach((n,i)=>note(n,t+.56+i*.11,.22,.024,'triangle'));
+  }
+  function sparkleSound(){
+    const t=audioCtx.currentTime;noiseBurst(.42,.018,'highpass',5200,9200);
+    [91,96,100,103,108,112].forEach((n,i)=>note(n,t+i*.065,.42+i*.025,.045*(1-i*.09),'sine'));
+  }
   function playSfx(type){
     if(!audioEnabled||!ensureAudio())return;const t=audioCtx.currentTime;
     if(type==='bloom-open'){[72,76,79,84].forEach((n,i)=>note(n,t+i*.075,.32,.075,'sine'));}
@@ -265,10 +290,14 @@ function initGarden(){
     else if(type==='flower-sunflower'){[67,74,79].forEach((n,i)=>note(n,t+i*.1,.4,.065,'triangle'));}
     else if(type==='flower-tulip'){[76,80,83].forEach((n,i)=>note(n,t+i*.11,.4,.05,'sine'));}
     else if(type==='flower-rose'){[72,75,79,84].forEach((n,i)=>note(n,t+i*.09,.46,.052,'sine'));}
+    else if(type==='flower-alstroemeria'){[74,81,86,90].forEach((n,i)=>note(n,t+i*.09,.42,.052,'triangle'));}
+    else if(type==='flower-whiteRose'){[76,80,83,88].forEach((n,i)=>note(n,t+i*.12,.58,.048,'sine'));}
+    else if(type==='flower-lily'){[69,76,81,85].forEach((n,i)=>note(n,t+i*.12,.62,.045,'triangle'));}
+    else if(type==='flower-peony'){[67,74,79,86].forEach((n,i)=>note(n,t+i*.13,.7,.05,'sine'));}
     else if(type==='water'){waterSound();}
-    else if(type==='wind'){noiseBurst(.8,.07,'lowpass',230,1250);}
-    else if(type==='butterfly'){[88,93,91,96,100].forEach((n,i)=>note(n,t+i*.13,.2,.035,'sine'));}
-    else if(type==='sparkle'){[84,88,91,96,100].forEach((n,i)=>note(n,t+i*.075,.55,.048,'sine'));}
+    else if(type==='wind'){windSound();}
+    else if(type==='butterfly'||type==='butterfly-wing'){butterflySound();}
+    else if(type==='sparkle'){sparkleSound();}
     else if(type==='sun'){note(88,t,.16,.022,'sine');}
     else if(type==='plant'){[60,67,72].forEach((n,i)=>note(n,t+i*.065,.22,.042,'sine'));}
     else if(type==='reset'){[60,64,67].forEach((n,i)=>note(n,t+i*.1,.55,.04,'sine'));}
@@ -289,7 +318,8 @@ function initGarden(){
       for(let j=0;j<=cols;j++){
         const u=j/cols*2-1;
         const x=.045+length*t;
-        const z=u*width*spread;
+        const ruffle=kind==='peony'?1+.14*Math.sin((j/cols)*Math.PI*10)*Math.sin(t*Math.PI):1;
+        const z=u*width*spread*ruffle;
         const y=lift*t*t + .12*(u*u)*spread + .055*Math.sin(Math.PI*t);
         verts.push(x,y,z);
         const shade=.92+.08*Math.sin(t*Math.PI);
@@ -322,18 +352,22 @@ function initGarden(){
     const petalGeo=petalGeometry(s.len,s.width,s.lift);
     const layers=s.layers;
     for(let layer=0;layer<layers;layer++){
-      const count=kind==='sunflower'?(layer===0?24:18):s.petals;
-      const length=s.len*(layer===0?1:kind==='rose'?.78:.72);
+      const count=kind==='sunflower'?(layer===0?24:18):kind==='peony'?[18,15,12,9][layer]:s.petals;
+      const length=s.len*(layer===0?1:(kind==='rose'||kind==='whiteRose')?.78:kind==='peony'?.84:.72);
       const geo=layer===0?petalGeo:petalGeometry(length,s.width*.84,s.lift*(layer===0?1:1.15));
       for(let i=0;i<count;i++){
         const pivot=new THREE.Group();
         pivot.rotation.y=(i/count)*Math.PI*2+(layer%2)*.11;
         pivot.rotation.z=kind==='tulip'?-.09:kind==='rose'?-.16:-.02;
-        pivot.position.y=layer*(kind==='rose'?.065:.025);
+        pivot.position.y=layer*((kind==='rose'||kind==='whiteRose'||kind==='peony')?.065:.025);
         pivot.userData.layer=layer;pivot.userData.phase=i*.73+layer*1.31;pivot.userData.restZ=pivot.rotation.z;
         const c=s.colors[(i+layer)%s.colors.length];
-        const material=new THREE.MeshStandardMaterial({color:c,roughness:.38,metalness:.015,side:THREE.DoubleSide});
+        const material=new THREE.MeshStandardMaterial({color:c,roughness:kind==='whiteRose'?.3:.38,metalness:.015,side:THREE.DoubleSide});
         const mesh=addMesh(pivot,geo,material,null,null,true);
+        if(kind==='alstroemeria'){
+          const markMat=mat(i%2?'#74364f':'#9a415b',.72),markGeo=new THREE.SphereGeometry(.027,8,6);
+          for(let q=0;q<3;q++)addMesh(pivot,markGeo,markMat,[.25+q*.085,.13+q*.018,(q-1)*.045],[1,.34,1],false);
+        }
         mesh.userData.isPetal=true;hitTargets.push(mesh);plant.userData.petalMeshes.push(pivot);
         pivot.scale.setScalar(.025);pivot.userData.baseScale=.025;head.add(pivot);petalGroups.push(pivot);
       }
@@ -353,17 +387,24 @@ function initGarden(){
       addMesh(head,new THREE.SphereGeometry(s.core,32,20),coreMat,[0,.08,0],[1,.37,1],true);
       const centerDot=mat('#f9d77b');
       addMesh(head,new THREE.SphereGeometry(.07,16,12),centerDot,[0,.205,0],[1,.38,1],false);
-    }else if(kind==='rose'){
+    }else if(kind==='rose'||kind==='whiteRose'){
       addMesh(head,new THREE.SphereGeometry(s.core,24,18),coreMat,[0,.16,0],[1,.7,1],true);
-      const inner=addMesh(head,new THREE.TorusGeometry(.22,.065,12,32),mat('#ed9aa2'),[0,.22,0],null,true);
+      const inner=addMesh(head,new THREE.TorusGeometry(kind==='whiteRose'?.19:.22,kind==='whiteRose'?.045:.065,12,32),mat(kind==='whiteRose'?'#f0e6cf':'#ed9aa2'),[0,.22,0],null,true);
       inner.rotation.x=Math.PI/2;
+    }else if(kind==='lily'){
+      addMesh(head,new THREE.SphereGeometry(s.core,24,18),coreMat,[0,.12,0],[1,.46,1],true);
+      const rodMat=mat('#e9b84e',.4),antherMat=mat('#b8783c',.7);
+      for(let i=0;i<5;i++){const a=i/5*Math.PI*2;const rod=addMesh(head,new THREE.CylinderGeometry(.012,.018,.43,7),rodMat,[Math.cos(a)*.13,.34,Math.sin(a)*.13],null,true);rod.rotation.z=Math.cos(a)*-.38;rod.rotation.x=Math.sin(a)*.38;addMesh(head,new THREE.SphereGeometry(.035,9,7),antherMat,[Math.cos(a)*.17,.55,Math.sin(a)*.17],null,false);}
+    }else if(kind==='peony'){
+      addMesh(head,new THREE.SphereGeometry(s.core,24,18),coreMat,[0,.13,0],[1,.55,1],true);
+      addMesh(head,new THREE.SphereGeometry(.09,14,10),mat('#f3d889'),[0,.23,0],[1,.45,1],false);
     }else{
       addMesh(head,new THREE.SphereGeometry(s.core,24,18),coreMat,[0,.12,0],[1,.46,1],true);
     }
     // The flower head sits on the top of the stem; petals radiate around this local origin.
     $('flowerCaption').textContent=s.caption;$('flowerCaptionSub').textContent=s.sub;
-    const tips={daisy:'Toque nas pétalas para espalhar pólen dourado; a margarida também dança com a brisa.',sunflower:'O girassol gira a face para seguir o sol ao longo do céu.',tulip:'A tulipa abre ao receber luz e recolhe as pétalas quando o sol se põe.',rose:'A rosa desabrocha em espiral, revelando suas camadas aos poucos.'};
-    const sunTips={daisy:'Toque na margarida para soltar uma nuvem de pólen dourado.',sunflower:'Mova o sol: o girassol inclina a cabeça para acompanhar a luz.',tulip:'Leve o sol para o alto para abrir a tulipa; ao entardecer ela se fecha.',rose:'A rosa revela suas pétalas em camadas, como uma florada lenta.'};
+    const tips={daisy:'Toque nas pétalas para espalhar pólen dourado; a margarida dança com a brisa.',sunflower:'O girassol gira a face para seguir o sol.',tulip:'A tulipa abre ao receber luz e recolhe as pétalas ao entardecer.',rose:'A rosa rosa desabrocha em espiral, pétala por pétala.',alstroemeria:'A astromélia tem pétalas pintadas: as pintinhas no centro parecem pequenas pinceladas da natureza.',whiteRose:'A rosa branca abre em espiral lenta, com pétalas marfim e brilho perolado.',lily:'O lírio oriental abre seis pétalas em estrela e ergue seus estames dourados.',peony:'A peônia ondula suas muitas pétalas como uma pequena nuvem cor-de-rosa.'};
+    const sunTips={daisy:'Toque na margarida para soltar uma nuvem de pólen dourado.',sunflower:'Mova o sol: o girassol inclina a cabeça para acompanhar a luz.',tulip:'Leve o sol para o alto para abrir a tulipa; ao entardecer ela se fecha.',rose:'A rosa revela suas pétalas em camadas, como uma florada lenta.',alstroemeria:'A astromélia inclina o cacho com a brisa e mostra suas marcas coloridas.',whiteRose:'A luz suave realça as pétalas brancas e peroladas.',lily:'Acompanhe a luz: os estames dourados do lírio acompanham o movimento da flor.',peony:'A peônia abre suas camadas com calma, revelando tons de rosa e lilás.'};
     $('tip').textContent=tips[kind];$('sunNote').textContent=sunTips[kind];
     document.querySelectorAll('.flower').forEach(b=>b.classList.toggle('selected',b.dataset.flower===kind));
     animateBloom(true);
@@ -371,7 +412,7 @@ function initGarden(){
   function animateBloom(open){
     bloomed=open;
     const now=performance.now();
-    petalGroups.forEach((g,i)=>{g.userData.from=g.userData.baseScale??g.scale.x;g.userData.to=open?1:.025;g.userData.start=now+(kind==='rose'?g.userData.layer*190+i*18:i*8);g.userData.duration=kind==='rose'?980:760;});
+    petalGroups.forEach((g,i)=>{g.userData.from=g.userData.baseScale??g.scale.x;g.userData.to=open?1:.025;g.userData.start=now+((kind==='rose'||kind==='whiteRose'||kind==='peony')?g.userData.layer*(kind==='peony'?240:190)+i*18:i*8);g.userData.duration=(kind==='whiteRose'||kind==='peony')?1450:kind==='rose'?980:760;});
     $('bloomLabel').textContent=open?'Recolher pétalas':'Fazer florescer';
   }
   function rebuildFlower(){
@@ -452,7 +493,8 @@ function initGarden(){
     const val=currentSun<34?'amanhecer':currentSun<68?'meio do dia':'luz dourada';
     $('sunValue').textContent=val;$('sunRead').textContent='☀ '+(currentSun<34?'Luz da manhã':currentSun<68?'Sol do meio-dia':'Fim de tarde');
     if(kind==='sunflower'){headTargetZ=THREE.MathUtils.clamp(-sunPosition.x*.055,-.34,.34);headTargetX=THREE.MathUtils.clamp(sunPosition.z*.045,-.25,.25);}
-    else if(kind==='tulip'){headTargetZ=THREE.MathUtils.clamp(-sunPosition.x*.012,-.07,.07);headTargetX=0;}
+    else if(kind==='tulip'||kind==='lily'){headTargetZ=THREE.MathUtils.clamp(-sunPosition.x*(kind==='lily'?.018:.012),kind==='lily'?-.12:-.07,kind==='lily'?.12:.07);headTargetX=kind==='lily'?THREE.MathUtils.clamp(sunPosition.z*.012,-.08,.08):0;}
+    else if(kind==='alstroemeria'){headTargetZ=THREE.MathUtils.clamp(-sunPosition.x*.018,-.12,.12);headTargetX=0;}
     else{headTargetZ=0;headTargetX=0;}
     if(audioEnabled&&Date.now()-lastSunSound>180){playSfx('sun');lastSunSound=Date.now();}
   }
@@ -487,7 +529,7 @@ function initGarden(){
       const wing=addMesh(group,new THREE.SphereGeometry(.16,18,14),wingMat,[side*.13,.06,0],[1,.65,.12],false);
       wings.push(wing);
     }
-    butterfly={group,wings,age:0};notify('Uma visitante colorida encontrou o seu jardim. 🦋');
+    butterfly={group,wings,age:0,nextSound:2.4};notify('Uma visitante colorida encontrou o seu jardim. 🦋');
   }
   function addSparkles(){
     const group=new THREE.Group();scene.add(group);
@@ -534,7 +576,7 @@ function initGarden(){
     requestAnimationFrame(animate);
     const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;
     if(plant){
-      const sway=kind==='tulip'?.085:kind==='sunflower'?.052:kind==='daisy'?.068:.032;
+      const sway=kind==='tulip'?.085:kind==='sunflower'?.052:kind==='daisy'?.068:kind==='alstroemeria'?.078:kind==='lily'?.063:kind==='peony'?.025:.032;
       plant.rotation.z=wind?Math.sin(t*2.2)*sway:Math.sin(t*.75)*.009;
       plant.rotation.x=wind?Math.sin(t*1.6)*sway*.45:0;
     }
@@ -549,16 +591,19 @@ function initGarden(){
       }
       const daylight=.34+.66*Math.sin(currentSun/100*Math.PI),speciesFactor=kind==='tulip'?daylight:1;
       g.scale.setScalar(base*speciesFactor);
-      const flutter=kind==='daisy'?.028:kind==='tulip'?.016:kind==='rose'?.009:.012;
+      const flutter=kind==='daisy'?.028:kind==='alstroemeria'?.034:kind==='lily'?.019:kind==='peony'?.042:(kind==='rose'||kind==='whiteRose')?.009:.016;
       g.rotation.z=g.userData.restZ+Math.sin(t*2.1+g.userData.phase)*(wind?.105:flutter);
     }
     sunMesh.position.y=sunPosition.y+Math.sin(t*.7)*.045;
     if(head){
-      const nod=kind==='daisy'?Math.sin(t*.9)*.018:kind==='rose'?Math.sin(t*.38)*.009:kind==='tulip'?Math.sin(t*.65)*.012:0;
+      const nod=kind==='daisy'?Math.sin(t*.9)*.018:(kind==='rose'||kind==='whiteRose')?Math.sin(t*.38)*.009:kind==='tulip'?Math.sin(t*.65)*.012:kind==='alstroemeria'?Math.sin(t*.72)*.026:kind==='lily'?Math.sin(t*.56)*.018:kind==='peony'?Math.sin(t*.42)*.008:0;
       const breeze=wind?(kind==='tulip'?.055:kind==='daisy'?.035:.018)*Math.sin(t*2.1):0;
       const desiredZ=headTargetZ+nod+breeze;
       head.rotation.z+=(desiredZ-head.rotation.z)*.045;head.rotation.x+=(headTargetX-head.rotation.x)*.045;
-      if(kind==='rose')head.rotation.y=Math.sin(t*.32)*.018;
+      if(kind==='rose'||kind==='whiteRose')head.rotation.y=Math.sin(t*.32)*.018;
+      if(kind==='alstroemeria')head.rotation.y=Math.sin(t*.64)*.045;
+      if(kind==='lily')head.rotation.y=Math.sin(t*.46)*.025;
+      if(kind==='peony')head.rotation.y=Math.sin(t*.26)*.014;
     }
     if(rain){
       const arr=rain.positions;
@@ -573,6 +618,7 @@ function initGarden(){
       b.position.set(Math.sin(butterfly.age*.8)*2,2.9+Math.sin(butterfly.age*2.5)*.35,Math.cos(butterfly.age*.7)*1.5);
       b.rotation.y=butterfly.age*.8;
       butterfly.wings.forEach((w,i)=>w.rotation.y=Math.sin(t*18+i*Math.PI)*.8);
+      if(audioEnabled&&butterfly.age>butterfly.nextSound){playSfx('butterfly-wing');butterfly.nextSound+=3.1;}
       if(butterfly.age>14){scene.remove(b);butterfly=null;}
     }
     if(scene.userData.pollenGroups){
@@ -594,7 +640,11 @@ function initGarden(){
     daisy:{height:.72,petals:12,layers:1,petal:"#fffdf2",center:"#e8b94f",size:.22,desc:"Margarida"},
     sunflower:{height:1.02,petals:18,layers:2,petal:"#f4bd3e",center:"#71452a",size:.28,desc:"Girassol"},
     tulip:{height:.82,petals:6,layers:1,petal:"#e9828d",center:"#e4b55f",size:.2,desc:"Tulipa"},
-    rose:{height:.78,petals:9,layers:3,petal:"#d7677a",center:"#944052",size:.19,desc:"Rosa"}
+    rose:{height:.78,petals:9,layers:3,petal:"#d7677a",center:"#944052",size:.19,desc:"Rosa"},
+    alstroemeria:{height:.86,petals:6,layers:1,petal:"#ef7e91",center:"#d9a73f",size:.23,desc:"Astromélia"},
+    whiteRose:{height:.82,petals:9,layers:4,petal:"#fffdf7",center:"#e8d7ad",size:.21,desc:"Rosa branca"},
+    lily:{height:1.08,petals:6,layers:1,petal:"#f8c3d4",center:"#e1b34c",size:.26,desc:"Lírio oriental"},
+    peony:{height:.76,petals:18,layers:4,petal:"#e98fa9",center:"#e2bd67",size:.22,desc:"Peônia"}
   };
   function builderMat(color,roughness){return new THREE.MeshStandardMaterial({color,roughness:roughness??.7});}
   function builderMesh(parent,geometry,material,pos,scale){const m=new THREE.Mesh(geometry,material);if(pos)m.position.set(...pos);if(scale)m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
@@ -604,7 +654,7 @@ function initGarden(){
     builderSunValue=Number(value);const t=builderSunValue/100,angle=(t-.5)*1.75;
     builderSun.position.set(Math.sin(angle)*7,5.4+Math.sin(t*Math.PI)*1.6,-4.6);builderSunLight.position.copy(builderSun.position);builderSunLight.intensity=2.1+Math.sin(t*Math.PI)*1.25;
     $("builderSunValue").textContent=t<.32?"amanhecer":t<.68?"meio do dia":"entardecer";$("builderSunRead").textContent="☀ "+(t<.32?"Luz da manhã":t<.68?"Sol alto":"Luz dourada");
-    builderPlants.forEach(item=>{if(item.userData.kind==="tulip")item.userData.dayOpen=.18+.82*Math.sin(t*Math.PI);});
+    builderPlants.forEach(item=>{if(item.userData.kind==="tulip"||item.userData.kind==="lily")item.userData.dayOpen=.18+.82*Math.sin(t*Math.PI);});
   }
   function setBuilderSpecies(kind){builderSelected=kind;document.querySelectorAll(".build-flower").forEach(b=>b.classList.toggle("selected",b.dataset.buildFlower===kind));$("builderTip").textContent="Selecionado: "+buildSpec[kind].desc+". Toque em qualquer ponto da terra para plantar; você pode misturar todas as espécies.";$("builderStatus").textContent=buildSpec[kind].desc+" selecionada";}
   function updateBuilderCount(){const n=builderPlants.length;$("builderCount").textContent=n+" "+(n===1?"flor plantada":"flores plantadas");}
@@ -619,19 +669,22 @@ function initGarden(){
     if(kind==="tulip"){
       for(let i=0;i<6;i++){const a=i*Math.PI/3,petal=builderMesh(head,new THREE.SphereGeometry(1,14,10),builderMat(["#e9828d","#d96f7e","#f0a0a1"][i%3],.42),[Math.cos(a)*.105,.12,Math.sin(a)*.105],[.105,.24,.09]);petal.rotation.z=-Math.cos(a)*.32;petal.rotation.x=Math.sin(a)*.32;petals.push(petal);}
     }else{
-      for(let layer=0;layer<spec.layers;layer++){const count=layer===0?spec.petals:Math.max(7,Math.floor(spec.petals*.72));for(let i=0;i<count;i++){
+      for(let layer=0;layer<spec.layers;layer++){const count=kind==="peony"?[18,15,12,9][layer]:layer===0?spec.petals:Math.max(7,Math.floor(spec.petals*.72));for(let i=0;i<count;i++){
         const angle=i/count*Math.PI*2+layer*.22,r=layer===0?spec.size*.58:spec.size*.36,len=layer===0?spec.size:spec.size*.78;
-        const color=kind==="sunflower"?(layer?"#f6cf62":"#edaa2f"):kind==="rose"?(layer===0?"#d7677a":layer===1?"#e98291":"#f2a4aa"):(i%2?"#fffdf0":"#f6f0da");
-        const petal=builderMesh(head,new THREE.SphereGeometry(1,14,9),builderMat(color,.43),[Math.cos(angle)*r,.07+layer*.035,Math.sin(angle)*r],[len,.055,len*.54]);
+        const color=kind==="sunflower"?(layer?"#f6cf62":"#edaa2f"):kind==="rose"?(layer===0?"#d7677a":layer===1?"#e98291":"#f2a4aa"):kind==="whiteRose"?["#fffefb","#f8f5ee","#f2eee5","#fffdf8"][layer%4]:kind==="alstroemeria"?["#f27d83","#d95083","#ffb18b","#f6c65a"][i%4]:kind==="lily"?["#fff5e9","#f9c7d8","#f3a8c2"][i%3]:kind==="peony"?["#ed9bad","#d97698","#f3b8c0","#c77da7","#f8c9c9"][(layer+i)%5]:(i%2?"#fffdf0":"#f6f0da");
+        const width=kind==="peony"?len*.72:kind==="lily"?len*.42:len*.54;
+        const petal=builderMesh(head,new THREE.SphereGeometry(1,14,9),builderMat(color,.43),[Math.cos(angle)*r,.07+layer*.035,Math.sin(angle)*r],[len,.055,width]);
         petal.userData.angle=angle;petal.userData.phase=i*.8+layer*1.7;petal.userData.layer=layer;petals.push(petal);
+        if(kind==="alstroemeria"){const spotMat=builderMat("#86374f",.7);for(let q=0;q<3;q++)builderMesh(head,new THREE.SphereGeometry(.016,6,5),spotMat,[Math.cos(angle)*(.24+q*.04),.12+q*.012,Math.sin(angle)*(.24+q*.04)],[1,.35,1]);}
       }}
     }
-    const centerSize=kind==="sunflower"?.17:kind==="daisy"?.115:kind==="rose"?.105:.085;
+    const centerSize=kind==="sunflower"?.17:kind==="daisy"?.115:(kind==="rose"||kind==="whiteRose")?.105:kind==="peony"?.12:.085;
     builderMesh(head,new THREE.SphereGeometry(1,18,12),builderMat(spec.center,.8),[0,.12,0],[centerSize,.075,centerSize]);
+    if(kind==="lily"){const anther=builderMat("#ba7737",.65);for(let i=0;i<5;i++){const a=i/5*Math.PI*2;builderMesh(head,new THREE.SphereGeometry(.023,7,6),anther,[Math.cos(a)*.15,.22,Math.sin(a)*.15]);}}
     if(kind==="sunflower"){const seedMat=builderMat("#3e3027",.95);for(let i=0;i<55;i++){const rr=Math.sqrt(i/55)*centerSize*.9,ang=i*2.399;builderMesh(head,new THREE.SphereGeometry(.012,6,5),seedMat,[Math.cos(ang)*rr,.19,Math.sin(ang)*rr],[1,.5,1]);}}
     if(kind==="daisy"){for(let i=0;i<5;i++)builderMesh(head,new THREE.SphereGeometry(.018,6,5),builderMat("#f4d875"),[Math.cos(i*1.25)*.13,.19,Math.sin(i*1.25)*.13],[1,.7,1]);}
     root.userData.kind=kind;root.userData.head=head;root.userData.petals=petals;root.userData.phase=Math.random()*Math.PI*2;root.userData.baseHeight=spec.height;builderPlants.push(root);updateBuilderCount();if(!quiet)playSfx("plant");saveBuilderGarden();
-    const lines={daisy:"“Uma margarida nova trouxe um pouco de alegria.”",sunflower:"“Mais um rostinho virado para o sol.”",tulip:"“Um toque de cor para a sua paisagem.”",rose:"“A beleza também cresce em camadas.”"};$("builderQuote").innerHTML=lines[kind]+"<small>— seu jardim, suas regras</small>";
+    const lines={daisy:"“Uma margarida nova trouxe um pouco de alegria.”",sunflower:"“Mais um rostinho virado para o sol.”",tulip:"“Um toque de cor para a sua paisagem.”",rose:"“A beleza também cresce em camadas.”",alstroemeria:"“Pétalas pintadas para colorir o jardim.”",whiteRose:"“Uma flor serena, em tons de luar.”",lily:"“Uma estrela perfumada abriu no jardim.”",peony:"“Uma nuvem de pétalas encontrou seu lugar.”"};$("builderQuote").innerHTML=lines[kind]+"<small>— seu jardim, suas regras</small>";
   }
   function disposeBuilderPlant(root){root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});builderScene.remove(root);}
   function builderPlantAt(clientX,clientY){
@@ -670,7 +723,10 @@ function initGarden(){
     builderPlants.forEach(root=>{const kind=root.userData.kind,head=root.userData.head,phase=root.userData.phase;
       if(kind==="sunflower"){const dx=builderSun.position.x-root.position.x,dz=builderSun.position.z-root.position.z;head.rotation.z+=(THREE.MathUtils.clamp(-dx*.025,-.25,.25)-head.rotation.z)*.025;head.rotation.x+=(THREE.MathUtils.clamp(dz*.018,-.18,.18)-head.rotation.x)*.025;}
       if(kind==="daisy"){root.rotation.z=Math.sin(t*1.45+phase)*.018;root.userData.petals.forEach(p=>{p.rotation.y=p.userData.angle+Math.sin(t*2.2+p.userData.phase)*.035;});}
-      if(kind==="rose"){head.rotation.y=Math.sin(t*.3+phase)*.055;root.userData.petals.forEach(p=>{p.rotation.y=p.userData.angle+Math.sin(t*.48+p.userData.phase)*.035;});}
+      if(kind==="rose"||kind==="whiteRose"){head.rotation.y=Math.sin(t*.3+phase)*.055;root.userData.petals.forEach(p=>{p.rotation.y=p.userData.angle+Math.sin(t*.48+p.userData.phase)*.035;});}
+      if(kind==="alstroemeria"){head.rotation.y=Math.sin(t*.65+phase)*.06;root.rotation.z=Math.sin(t*1.25+phase)*.025;root.userData.petals.forEach(p=>{p.rotation.z=Math.sin(t*2.1+p.userData.phase)*.045;});}
+      if(kind==="lily"){const open=root.userData.dayOpen??.8;head.rotation.z+=(Math.sin(t*.55+phase)*.04-head.rotation.z)*.035;root.userData.petals.forEach(p=>{p.rotation.z=Math.sin(t*.75+p.userData.phase)*.018+(1-open)*.14;});}
+      if(kind==="peony"){head.rotation.y=Math.sin(t*.28+phase)*.035;root.userData.petals.forEach(p=>{p.rotation.z=Math.sin(t*.62+p.userData.phase)*.045;});}
       if(kind==="tulip"){const openness=root.userData.dayOpen??.8;root.userData.petals.forEach(p=>{p.scale.y=.24*(.35+.65*openness);p.rotation.z=-Math.cos((p.position.x+p.position.z)*12)*(.15+.28*(1-openness));});}
     });builderRenderer.render(builderScene,builderCamera);
   }
