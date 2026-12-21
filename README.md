@@ -53,6 +53,7 @@ A identidade visual usa degradês suaves em rosa, lavanda, pêssego e verde, com
 ## Visitantes e flores do jardim principal
 
 - Ao escolher uma espécie, as 14 flores pequenas ao redor da flor principal mudam para a mesma família de cores e formato.
-- As flores menores têm três escalas visuais, continuam discretas em relação à flor central e podem ser tocadas para florescer e soltar partículas de pólen.
-- Uma abelha, um beija-flor e uma borboleta visitam continuamente a flor principal e as flores menores, com movimentos de aproximação e pequenas partículas que representam a polinização.
+- Há 20 flores menores, em três escalas visuais; acompanham a espécie escolhida, continuam menores que a flor central e podem ser tocadas para florescer e soltar partículas de pólen.
+- Abelha, beija-flor e borboleta são visitantes opcionais, cada um com seu próprio botão; começam ocultos e podem ser ativados ou recolhidos independentemente.
+- Quando ativados, visitam a flor principal e as flores menores, com movimentos de aproximação e partículas de pólen.
 - Os três visitantes aparecem juntos, sem precisar ativar ferramentas separadas.
