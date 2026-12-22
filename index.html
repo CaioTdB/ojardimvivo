@@ -218,7 +218,12 @@ footer{color:#9b819e}
 
 
 /* Caderno de descobertas — segredos já revelados */
-.discovery-trigger{border-color:#ddc6e5;background:linear-gradient(120deg,#fff4ec,#f5eaff);color:#80618d}
+.discovery-trigger{position:relative;overflow:hidden;border-color:#ddc6e5;background:linear-gradient(120deg,#fff4ec,#f5eaff);color:#80618d;box-shadow:0 3px 14px rgba(173,133,190,.12);animation:discoveryBreath 4.5s ease-in-out infinite}
+.discovery-trigger::after{content:"✧";position:absolute;right:13px;top:50%;font-size:14px;color:#c69bd2;opacity:.65;transform:translateY(-50%);animation:discoveryTwinkle 2.8s ease-in-out infinite}
+.discovery-trigger:hover{box-shadow:0 5px 20px rgba(173,133,190,.25);transform:translateY(-1px)}
+.discovery-trigger:active{transform:scale(.975)}
+@keyframes discoveryBreath{0%,100%{box-shadow:0 3px 14px rgba(173,133,190,.12)}50%{box-shadow:0 4px 20px rgba(201,153,209,.28)}}
+@keyframes discoveryTwinkle{0%,100%{opacity:.35;transform:translateY(-50%) scale(.8) rotate(0)}50%{opacity:1;transform:translateY(-50%) scale(1.2) rotate(25deg)}}
 .discovery-trigger:hover{border-color:#bd9bc9;background:linear-gradient(120deg,#ffebef,#ede5ff)}
 .discovery-modal[hidden]{display:none!important}
 .discovery-modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:18px;background:rgba(49,39,60,.38);backdrop-filter:blur(9px)}
@@ -235,6 +240,19 @@ footer{color:#9b819e}
 .discovery-progress-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#e5a7bd,#b89bd9,#9bcba5);transition:width .35s ease}
 .discovery-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .discovery-item{min-width:0;display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #eadfea;border-radius:15px;background:rgba(255,255,255,.68)}
+.discovery-item-button{width:100%;text-align:left;color:inherit;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.discovery-item-button.found:hover{transform:translateY(-2px);border-color:#c6a4d4;box-shadow:0 7px 17px rgba(156,119,171,.16)}
+.discovery-item-button:disabled{cursor:default;opacity:.78}.discovery-item-button.selected{border-color:#bd99ca;box-shadow:0 0 0 2px rgba(191,157,207,.18);background:linear-gradient(120deg,#fff0f5,#f0eaff)}.discovery-trigger.discovery-pressed{animation:discoveryPop .45s ease}@keyframes discoveryPop{0%{transform:scale(1)}45%{transform:scale(1.035)}100%{transform:scale(1)}}
+.discovery-item-button:focus-visible{outline:2px solid #ad83bd;outline-offset:3px}
+.discovery-detail{margin-top:13px;padding:16px;border:1px solid #e4d3e8;border-radius:17px;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(247,237,250,.9));animation:detailReveal .32s ease both}
+.discovery-detail[hidden]{display:none!important}
+.discovery-detail-top{display:flex;align-items:center;gap:11px;margin-bottom:9px}
+.discovery-detail-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#fff0dc,#f2e2f7);font-size:25px;box-shadow:inset 0 0 0 1px rgba(190,155,200,.18)}
+.discovery-detail-title{font:600 19px/1.1 Georgia,serif;color:#594365}
+.discovery-detail-label{font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#a17ca9;margin-bottom:4px}
+.discovery-detail-story{font-size:11px;line-height:1.7;color:#75677e;margin:8px 0}
+.discovery-detail-message{padding:10px 12px;border-left:2px solid #d5b0d9;background:rgba(255,245,250,.8);border-radius:0 10px 10px 0;font:italic 12px/1.6 Georgia,serif;color:#795f83}
+@keyframes detailReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 .discovery-item.found{border-color:#d8c5e2;background:linear-gradient(120deg,rgba(255,242,247,.94),rgba(244,239,255,.94))}
 .discovery-icon{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#fff0dc,#f5e5f6);font-size:20px}
 .discovery-item:not(.found) .discovery-icon{color:#b2a6b7;background:#f0ebf1;font-size:17px}
@@ -243,7 +261,7 @@ footer{color:#9b819e}
 .discovery-item.found .discovery-status{color:#66866d}
 .discovery-foot{margin:15px 2px 0;font-size:9px;line-height:1.5;color:#97899a;text-align:center}
 @media(max-width:430px){.discovery-card{padding:18px;border-radius:20px}.discovery-title{font-size:24px}.discovery-list{gap:7px}.discovery-item{padding:9px;gap:7px}.discovery-icon{width:31px;height:31px;flex-basis:31px}.discovery-name{font-size:10px}.discovery-status{font-size:8px}}
-@media(prefers-reduced-motion:reduce){.discovery-progress-fill{transition:none}}
+@media(prefers-reduced-motion:reduce){.discovery-progress-fill{transition:none}.discovery-trigger{animation:none}.discovery-trigger::after{animation:none}.discovery-item-button{transition:none}.discovery-detail{animation:none}}
 </style>
 </head>
 <body>
@@ -340,6 +358,11 @@ footer{color:#9b819e}
       <div class="discovery-progress-track" role="progressbar" aria-label="Progresso de descobertas" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="discoveryProgress"><div class="discovery-progress-fill" id="discoveryProgressFill"></div></div>
     </div>
     <div class="discovery-list" id="discoveryList"></div>
+    <section class="discovery-detail" id="discoveryDetail" aria-live="polite" hidden>
+      <div class="discovery-detail-top"><span class="discovery-detail-icon" id="discoveryDetailIcon"></span><span><span class="discovery-detail-label">Uma lembrança revelada</span><span class="discovery-detail-title" id="discoveryDetailTitle"></span></span></div>
+      <p class="discovery-detail-story" id="discoveryDetailStory"></p>
+      <p class="discovery-detail-message" id="discoveryDetailMessage"></p>
+    </section>
     <p class="discovery-foot">Continue explorando com calma. O jardim ainda tem surpresas para você. ✧</p>
   </section>
 </div>
@@ -368,7 +391,7 @@ function initGarden(){
   const canvas=$('garden3d'), loader=$('loader');
   let scene,camera,renderer,clock,plant,head,petalGroups=[],hitTargets=[],sunMesh,sunLight,rain=null,butterfly=null;
   let kind='daisy',bloomed=true,wind=false,dragging=false,dragMoved=false,lastX=0,lastY=0,yaw=.32,pitch=.80,radius=9.1,toastTimer;
-  let miniFlowers=[],miniHitTargets=[],pollinators=[],pollinationBursts=[];
+  let miniFlowers=[],miniHitTargets=[],pollinators=[],pollinationBursts=[],secretPlantEffects=[];
   let currentSun=24,headTargetX=0,headTargetZ=0,lastSunSound=0,pointerStartedAt=0,kindSelectedAt=performance.now();
   let secretFound=[];try{secretFound=JSON.parse(localStorage.getItem("jardimVivoSecrets")||"[]");if(!Array.isArray(secretFound))secretFound=[];}catch(e){secretFound=[];}
   let secretTaps=[],roseBloomCount=0,daisyWaterCount=0,tulipSawSunrise=false,tulipSawSunset=false,sunflowerAtSunset=false;
@@ -805,38 +828,85 @@ function initGarden(){
     lily:"O Lírio percebeu seu cuidado e revelou sua luz secreta. Algumas coisas bonitas pedem calma. 🌙",
     peony:"A Peônia dançou com o vento e deixou escapar seu segredo. Florescer também é se permitir brincar. 🪷"
   };
+  const discoveryStories={
+    daisy:"No centro da margarida havia um pequeno sol esperando para ser notado. Sua descoberta transforma a flor em um lembrete de alegria e leveza.",
+    sunflower:"O girassol guardava um brilho especial, como se carregasse um pedacinho do próprio sol. É um convite para continuar procurando a luz mesmo nos dias nublados.",
+    tulip:"A tulipa escondeu sua surpresa no ciclo do dia. Amanhecer e entardecer fazem parte da mesma beleza: toda fase tem seu encanto.",
+    rose:"Entre as muitas camadas da rosa, havia uma lembrança delicada. Um segredo que celebra o carinho colocado nos pequenos detalhes.",
+    alstroemeria:"As pintinhas da astromélia formavam pistas discretas. A surpresa lembra que até os menores detalhes podem guardar histórias bonitas.",
+    whiteRose:"A rosa branca revelou sua surpresa a quem teve paciência. Sua descoberta celebra a calma, a delicadeza e a beleza de esperar.",
+    lily:"O lírio oriental guardava uma luz tranquila. A surpresa aparece para quem explora com cuidado e dedica um instante de atenção.",
+    peony:"A peônia escondeu sua magia no movimento. Sua descoberta celebra a liberdade de brincar, dançar e florescer do próprio jeito."
+  };
   function updateSecretCount(){
     const foundCount=discoveryItems.filter(item=>secretFound.includes(item.id)).length;
     const el=$("secretCount");if(el)el.textContent="✧ "+foundCount+"/8 segredos";
   }
+  function showDiscoveryDetail(id){
+    const item=discoveryItems.find(entry=>entry.id===id);
+    if(!item||!secretFound.includes(id))return;
+    $("discoveryDetailIcon").textContent=item.icon;
+    $("discoveryDetailTitle").textContent=item.name;
+    $("discoveryDetailStory").textContent=discoveryStories[id];
+    $("discoveryDetailMessage").textContent=secretMessages[id];
+    $("discoveryDetail").hidden=false;
+    document.querySelectorAll(".discovery-item-button").forEach(button=>{
+      const active=button.dataset.discoveryId===id;
+      button.setAttribute("aria-pressed",String(active));
+      if(active)button.classList.add("selected");else button.classList.remove("selected");
+    });
+  }
   function renderDiscoveries(){
-    const foundCount=discoveryItems.filter(item=>secretFound.includes(item.id)).length;
+    const foundItems=discoveryItems.filter(item=>secretFound.includes(item.id));
+    const foundCount=foundItems.length;
     $("discoverySummary").textContent=foundCount+" de 8";
     $("discoveryProgress").setAttribute("aria-valuenow",String(foundCount));
     $("discoveryProgressFill").style.width=(foundCount/8*100)+"%";
     $("discoveryList").innerHTML=discoveryItems.map(item=>{
       const found=secretFound.includes(item.id);
-      return '<article class="discovery-item'+(found?' found':'')+'"><span class="discovery-icon">'+(found?item.icon:'?')+'</span><span style="min-width:0"><span class="discovery-name">'+(found?item.name:'Segredo escondido')+'</span><span class="discovery-status">'+(found?'Descoberta ✨':'Ainda não encontrada')+'</span></span></article>';
+      return '<button type="button" class="discovery-item discovery-item-button'+(found?' found':'')+'" data-discovery-id="'+item.id+'" '+(found?'aria-pressed="false"':'disabled aria-label="Segredo ainda não encontrado"')+'><span class="discovery-icon">'+(found?item.icon:'?')+'</span><span style="min-width:0"><span class="discovery-name">'+(found?item.name:'Segredo escondido')+'</span><span class="discovery-status">'+(found?'Ver descoberta ↗':'Ainda não encontrada')+'</span></span></button>';
     }).join("");
+    $("discoveryDetail").hidden=true;
+    if(foundItems.length)showDiscoveryDetail(foundItems[0].id);
   }
   function openDiscoveries(){
     renderDiscoveries();
     $("discoveryModal").hidden=false;
     document.body.style.overflow="hidden";
     $("discoveryClose").focus();
+    const button=$("discoveriesBtn");button.classList.remove("discovery-pressed");void button.offsetWidth;button.classList.add("discovery-pressed");
   }
   function closeDiscoveries(){
     $("discoveryModal").hidden=true;
     document.body.style.overflow="";
     $("discoveriesBtn").focus();
   }
+  function createSecretPlantEffect(position,color){
+    const group=new THREE.Group();group.position.copy(position);scene.add(group);
+    const particleGeo=new THREE.SphereGeometry(.035,8,7);
+    const particleMat=new THREE.MeshBasicMaterial({color,transparent:true,opacity:.98});
+    for(let i=0;i<28;i++){
+      const angle=Math.random()*Math.PI*2,speed=.35+Math.random()*.7;
+      const particle=new THREE.Mesh(particleGeo,particleMat);
+      particle.position.set(Math.cos(angle)*(.12+Math.random()*.12),Math.random()*.16,Math.sin(angle)*(.12+Math.random()*.12));
+      particle.userData.velocity=new THREE.Vector3(Math.cos(angle)*speed,.45+Math.random()*.8,Math.sin(angle)*speed);
+      group.add(particle);
+    }
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(.42,.018,8,48),new THREE.MeshBasicMaterial({color:"#fff0b8",transparent:true,opacity:.95}));
+    ring.rotation.x=Math.PI/2;ring.position.y=.06;group.add(ring);
+    secretPlantEffects.push({group,age:0,ring});
+    head.userData.secretPulseStart=clock.elapsedTime;
+  }
   function unlockFlowerSecret(){
     if(secretFound.includes(kind))return;
     secretFound.push(kind);
     try{localStorage.setItem("jardimVivoSecrets",JSON.stringify(secretFound));}catch(e){}
-    updateSecretCount();addSparkles();
+    updateSecretCount();
     const pos=head.getWorldPosition(new THREE.Vector3());
-    pollinationBurst(pos,specs[kind].center);playSfx("sparkle");
+    createSecretPlantEffect(pos,specs[kind].center);
+    pollinationBurst(pos,specs[kind].center);
+    addSparkles();playSfx("sparkle");
+    if(!$("discoveryModal").hidden)renderDiscoveries();
     notify(secretMessages[kind]);return true;
   }
   function registerFlowerTap(pressDuration){
@@ -858,6 +928,10 @@ function initGarden(){
   }
   function bindControls(){
     $('discoveriesBtn').addEventListener('click',openDiscoveries);
+    $('discoveryList').addEventListener('click',e=>{
+      const button=e.target.closest("[data-discovery-id]");
+      if(button&&!button.disabled)showDiscoveryDetail(button.dataset.discoveryId);
+    });
     $('discoveryClose').addEventListener('click',closeDiscoveries);
     $('discoveryModal').addEventListener('click',e=>{if(e.target===$('discoveryModal'))closeDiscoveries();});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('discoveryModal').hidden)closeDiscoveries();});
@@ -912,6 +986,11 @@ function initGarden(){
       if(kind==='rose'||kind==='whiteRose')head.rotation.y=Math.sin(t*.32)*.018;
       if(kind==='alstroemeria')head.rotation.y=Math.sin(t*.64)*.045;
       if(kind==='lily')head.rotation.y=Math.sin(t*.46)*.025;
+      if(head.userData.secretPulseStart!==undefined){
+        const pulseAge=t-head.userData.secretPulseStart;
+        if(pulseAge<1.7)head.scale.setScalar(1.12*(1+Math.sin(pulseAge/1.7*Math.PI)*.17));
+        else{head.scale.setScalar(1.12);delete head.userData.secretPulseStart;}
+      }
       if(kind==='peony')head.rotation.y=Math.sin(t*.26)*.014;
     }
     if(rain){
@@ -942,6 +1021,15 @@ function initGarden(){
       scene.userData.sparkleGroups=scene.userData.sparkleGroups.filter(g=>g.parent);
       for(const g of scene.userData.sparkleGroups)g.children.forEach(m=>{m.position.y+=Math.sin(t*2+m.userData.phase)*.002;m.material.opacity=.45+.45*Math.sin(t*3+m.userData.phase);});
     }
+    secretPlantEffects=secretPlantEffects.filter(effect=>{
+      effect.age+=dt;const progress=Math.min(1,effect.age/2.1);
+      effect.group.children.forEach((mesh,index)=>{
+        if(mesh===effect.ring){mesh.scale.setScalar(.55+progress*1.7);mesh.material.opacity=Math.max(0,1-progress);mesh.rotation.z+=dt*.65;}
+        else{mesh.position.addScaledVector(mesh.userData.velocity,dt);mesh.userData.velocity.y-=.48*dt;mesh.material.opacity=Math.max(0,1-progress);}
+      });
+      if(effect.age>=2.1){scene.remove(effect.group);effect.group.traverse(obj=>{if(obj.geometry)obj.geometry.dispose();});effect.group.children[0]?.material?.dispose();effect.ring.material.dispose();return false;}
+      return true;
+    });
     renderer.render(scene,camera);
     animateBuilder(dt,t);
   }
