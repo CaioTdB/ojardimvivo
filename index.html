@@ -35,7 +35,7 @@ h1{font:600 clamp(34px,4vw,55px)/1.04 Georgia, serif;letter-spacing:-.04em;margi
 .stage-card,.panel{background:var(--cream);border:1px solid rgba(213,222,207,.9);border-radius:25px;box-shadow:0 22px 60px rgba(49,68,48,.08);overflow:hidden}
 .stage-card{padding:15px;display:flex;flex-direction:column;min-width:0}
 .stagehead{display:flex;align-items:center;justify-content:space-between;padding:3px 5px 12px}
-.stage-label{font-size:10px;font-weight:700;letter-spacing:.15em;color:#829080;text-transform:uppercase}
+.stage-label{font-size:10px;font-weight:700;letter-spacing:.15em;color:#829080;text-transform:uppercase;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.secret-count{font-size:9px;letter-spacing:.08em;text-transform:none;color:#a27da6;background:linear-gradient(100deg,#fff0f4,#f0eaff);border:1px solid #ead8ec;border-radius:30px;padding:6px 9px}
 .status{display:inline-flex;align-items:center;gap:7px;background:#edf3e9;border-radius:30px;padding:7px 11px;color:#657e67;font-size:10px}
 .dot{width:6px;height:6px;background:#76a27a;border-radius:50%;box-shadow:0 0 0 3px #dcebd9}
 .viewport{height:clamp(440px,51vw,650px);min-height:440px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(180deg,#dceae0,#e9eddd 55%,#d2dfcb);isolation:isolate}
@@ -231,7 +231,7 @@ footer{color:#9b819e}
 <div class="garden-tabs" role="tablist" aria-label="Áreas do Jardim Vivo"><button class="garden-tab active" id="showMainGarden" type="button" role="tab" aria-selected="true">✿ Jardim original</button><button class="garden-tab" id="showBuilderGarden" type="button" role="tab" aria-selected="false">🌱 Meu jardim</button></div>
 <main class="layout" id="mainGarden">
 <section class="stage-card">
-<div class="stagehead"><span class="stage-label">Seu jardim particular</span><span class="status"><i class="dot"></i><span id="statusText">Preparando o mundo 3D</span></span></div>
+<div class="stagehead"><span class="stage-label">Seu jardim particular <span class="secret-count" id="secretCount">✧ 0/8 segredos</span></span><span class="status"><i class="dot"></i><span id="statusText">Preparando o mundo 3D</span></span></div>
 <div class="viewport">
 <canvas id="garden3d" aria-label="Jardim tridimensional interativo. Arraste para girar a câmera e clique na flor para fazê-la florescer."></canvas>
 <div class="loader" id="loader"><div><strong>Preparando seu jardim</strong>As pétalas estão tomando forma...</div></div>
@@ -326,7 +326,9 @@ function initGarden(){
   let scene,camera,renderer,clock,plant,head,petalGroups=[],hitTargets=[],sunMesh,sunLight,rain=null,butterfly=null;
   let kind='daisy',bloomed=true,wind=false,dragging=false,dragMoved=false,lastX=0,lastY=0,yaw=.32,pitch=.80,radius=9.1,toastTimer;
   let miniFlowers=[],miniHitTargets=[],pollinators=[],pollinationBursts=[];
-  let currentSun=24,headTargetX=0,headTargetZ=0,lastSunSound=0;
+  let currentSun=24,headTargetX=0,headTargetZ=0,lastSunSound=0,pointerStartedAt=0,kindSelectedAt=performance.now();
+  let secretFound=[];try{secretFound=JSON.parse(localStorage.getItem("jardimVivoSecrets")||"[]");if(!Array.isArray(secretFound))secretFound=[];}catch(e){secretFound=[];}
+  let secretTaps=[],roseBloomCount=0,tulipSawSunrise=false,tulipSawSunset=false,sunflowerAtSunset=false;
   let audioCtx=null,masterBus=null,musicBus=null,sfxBus=null,musicTimer=null,musicNext=0,musicStep=0,audioEnabled=false;
   const sunPosition=new THREE.Vector3(-3.8,5.15,-2.8);
   const specs={
@@ -622,6 +624,7 @@ function initGarden(){
     plant.add(group);
   }
   function setup(){
+    updateSecretCount();
     scene=new THREE.Scene();scene.background=new THREE.Color('#dfeadf');scene.fog=new THREE.Fog('#e5ecdf',10,24);
     camera=new THREE.PerspectiveCamera(37,1,.1,100);
     renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
@@ -738,13 +741,53 @@ function initGarden(){
     }
     scene.userData.pollenGroups??=[];scene.userData.pollenGroups.push({group,age:0});
   }
+  const secretMessages={
+    daisy:"Você encontrou o coração ensolarado da Margarida. Que a alegria sempre encontre um jeito de florescer. ☀️",
+    sunflower:"O Girassol guardava um pequeno sol só para você. Continue seguindo a luz. 🌻",
+    tulip:"A Tulipa revelou seu segredo entre o nascer e o pôr do sol. Há beleza em cada recomeço. 🌷",
+    rose:"A Rosa abriu uma lembrança escondida em suas camadas: o carinho mora nos detalhes. 🌹",
+    alstroemeria:"Você decifrou as pintinhas da Astromélia. Até os menores sinais contam histórias. ✨",
+    whiteRose:"A Rosa branca confiou seu segredo a quem soube esperar. A delicadeza também é uma forma de magia. 🤍",
+    lily:"O Lírio percebeu seu cuidado e revelou sua luz secreta. Algumas coisas bonitas pedem calma. 🌙",
+    peony:"A Peônia dançou com o vento e deixou escapar seu segredo. Florescer também é se permitir brincar. 🪷"
+  };
+  function updateSecretCount(){
+    const el=$("secretCount");if(el)el.textContent="✧ "+secretFound.length+"/8 segredos";
+  }
+  function unlockFlowerSecret(){
+    if(secretFound.includes(kind))return;
+    secretFound.push(kind);
+    try{localStorage.setItem("jardimVivoSecrets",JSON.stringify(secretFound));}catch(e){}
+    updateSecretCount();addSparkles();
+    const pos=head.getWorldPosition(new THREE.Vector3());
+    pollinationBurst(pos,specs[kind].center);sparkleSound();
+    notify(secretMessages[kind]);
+  }
+  function registerFlowerTap(pressDuration){
+    const now=performance.now();
+    secretTaps=secretTaps.filter(t=>now-t<5000);secretTaps.push(now);
+    if(kind==="daisy"&&secretTaps.length>=5)unlockFlowerSecret();
+    if(kind==="sunflower"&&sunflowerAtSunset)unlockFlowerSecret();
+    if(kind==="tulip"&&tulipSawSunrise&&tulipSawSunset)unlockFlowerSecret();
+    if(kind==="alstroemeria"&&secretTaps.filter(t=>now-t<2600).length>=3)unlockFlowerSecret();
+    if(kind==="whiteRose"&&now-kindSelectedAt>=10000)unlockFlowerSecret();
+    if(kind==="lily"&&pressDuration>=1050)unlockFlowerSecret();
+    if(kind==="peony"&&wind&&secretTaps.filter(t=>now-t<4200).length>=3)unlockFlowerSecret();
+  }
+  function registerSunSecret(value){
+    if(kind==="sunflower"&&Number(value)>=88)sunflowerAtSunset=true;
+    if(kind==="tulip"){
+      if(Number(value)<=12)tulipSawSunrise=true;
+      if(tulipSawSunrise&&Number(value)>=88)tulipSawSunset=true;
+    }
+  }
   function bindControls(){
     $('bloomBtn').addEventListener('click',()=>{requestAnimationFrame(()=>{if(kind==='daisy'&&bloomed)addPollenBurst();});});
     canvas.addEventListener('click',e=>{if(kind!=='daisy'||!bloomed)return;const rect=canvas.getBoundingClientRect(),ray=new THREE.Raycaster(),m=new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1,-((e.clientY-rect.top)/rect.height)*2+1);ray.setFromCamera(m,camera);const p=new THREE.Vector3();head.getWorldPosition(p);p.project(camera);const x=(p.x*.5+.5)*rect.width,y=(-p.y*.5+.5)*rect.height;if(Math.hypot(e.clientX-rect.left-x,e.clientY-rect.top-y)<145)addPollenBurst();});
-    document.querySelectorAll('.flower').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.flower;rebuildFlower();makeMiniFlowers();moveSun(Number($('sunRange').value));playSfx('flower-'+kind);notify(specs[kind].caption+' escolhida. As flores pequenas acompanharam a espÃ©cie.');}));
+    document.querySelectorAll('.flower').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.flower;kindSelectedAt=performance.now();secretTaps=[];roseBloomCount=0;tulipSawSunrise=false;tulipSawSunset=false;sunflowerAtSunset=false;rebuildFlower();makeMiniFlowers();moveSun(Number($('sunRange').value));playSfx('flower-'+kind);notify(specs[kind].caption+' escolhida. As flores pequenas acompanharam a espÃ©cie.');}));
     $('soundToggle').addEventListener('click',toggleAudio);
-    $('sunRange').addEventListener('input',e=>moveSun(Number(e.target.value)));
-    $('bloomBtn').addEventListener('click',()=>{animateBloom(!bloomed);playSfx(bloomed?'bloom-open':'bloom-close');notify(bloomed?'As pétalas se abriram. 🌼':'A flor recolheu suas pétalas.');});
+    $('sunRange').addEventListener('input',e=>{registerSunSecret(e.target.value);moveSun(Number(e.target.value));});
+    $('bloomBtn').addEventListener('click',()=>{animateBloom(!bloomed);playSfx(bloomed?'bloom-open':'bloom-close');if(kind==='rose'){roseBloomCount++;if(roseBloomCount>=4)unlockFlowerSecret();}notify(bloomed?'As pétalas se abriram. 🌼':'A flor recolheu suas pétalas.');});
     $('resetBtn').addEventListener('click',()=>{kind='daisy';wind=false;if(plant)plant.rotation.set(0,0,0);document.querySelectorAll('.tool').forEach(b=>b.classList.remove('on'));$('windBtn').classList.remove('on');$('sunRange').value=24;rebuildFlower();makeMiniFlowers();moveSun(24);yaw=.32;pitch=.80;radius=9.1;updateCamera();refreshQuote();playSfx('reset');notify('Seu jardim voltou a florescer.');});
     $('waterBtn').addEventListener('click',()=>{animateBloom(true);startRain();playSfx('water');$('waterBtn').classList.add('on');notify('Uma chuva delicada refresca as pétalas. 💧');setTimeout(()=>{if(rain)startRain();$('waterBtn').classList.remove('on');},4000);});
     $('windBtn').addEventListener('click',()=>{wind=!wind;$('windBtn').classList.toggle('on',wind);playSfx('wind');notify(wind?'Uma brisa está passando pelo jardim.':'A brisa descansou.');});
@@ -752,9 +795,9 @@ function initGarden(){
     $('hummingbirdBtn').addEventListener('click',()=>togglePollinator("hummingbird","#258c80","hummingbirdBtn"));
     $('butterflyBtn').addEventListener('click',()=>togglePollinator("butterfly","#d88ac0","butterflyBtn"));
     $('sparkleBtn').addEventListener('click',()=>{addSparkles();playSfx('sparkle');});
-    canvas.addEventListener('pointerdown',e=>{dragging=true;dragMoved=false;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
+    canvas.addEventListener('pointerdown',e=>{dragging=true;dragMoved=false;pointerStartedAt=performance.now();lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
     canvas.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>3)dragMoved=true;yaw-=dx*.006;pitch+=dy*.004;lastX=e.clientX;lastY=e.clientY;updateCamera();});
-    canvas.addEventListener('pointerup',()=>{if(dragging&&!dragMoved){const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();const rect=canvas.getBoundingClientRect();mouse.x=((lastX-rect.left)/rect.width)*2-1;mouse.y=-((lastY-rect.top)/rect.height)*2+1;ray.setFromCamera(mouse,camera);const miniHits=ray.intersectObjects(miniHitTargets,false);let mini=null;if(miniHits.length){const target=miniHits[0].object;mini=miniFlowers.find(f=>{let node=target;while(node&&node!==f.group){if(node===f.bloom||node===f.group)return true;node=node.parent;}return false;});}if(!mini){let nearest=52;for(const f of miniFlowers){const p=f.bloom.getWorldPosition(new THREE.Vector3());p.project(camera);const sx=(p.x*.5+.5)*rect.width,sy=(-p.y*.5+.5)*rect.height,d=Math.hypot((lastX-rect.left)-sx,(lastY-rect.top)-sy);if(d<nearest){nearest=d;mini=f;}}}if(mini){mini.tapUntil=clock.elapsedTime+.85;pollinationBurst(mini.bloom.getWorldPosition(new THREE.Vector3()),specs[mini.kind].center);playSfx("bloom-open");notify("A florzinha abriu ao seu toque! 🌸");}else{const hit=ray.intersectObjects(hitTargets,false).length>0;const wp=new THREE.Vector3();head.getWorldPosition(wp);wp.project(camera);const fx=(wp.x*.5+.5)*rect.width,fy=(-wp.y*.5+.5)*rect.height;const nearHead=Math.hypot((lastX-rect.left)-fx,(lastY-rect.top)-fy)<150;if(hit||nearHead){animateBloom(!bloomed);playSfx(bloomed?'bloom-open':'bloom-close');notify(bloomed?'A flor se abriu ao seu toque. 🌸':'A flor recolheu as pétalas.');}}}dragging=false;});
+    canvas.addEventListener('pointerup',()=>{if(dragging&&!dragMoved){const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();const rect=canvas.getBoundingClientRect();mouse.x=((lastX-rect.left)/rect.width)*2-1;mouse.y=-((lastY-rect.top)/rect.height)*2+1;ray.setFromCamera(mouse,camera);const miniHits=ray.intersectObjects(miniHitTargets,false);let mini=null;if(miniHits.length){const target=miniHits[0].object;mini=miniFlowers.find(f=>{let node=target;while(node&&node!==f.group){if(node===f.bloom||node===f.group)return true;node=node.parent;}return false;});}if(!mini){let nearest=52;for(const f of miniFlowers){const p=f.bloom.getWorldPosition(new THREE.Vector3());p.project(camera);const sx=(p.x*.5+.5)*rect.width,sy=(-p.y*.5+.5)*rect.height,d=Math.hypot((lastX-rect.left)-sx,(lastY-rect.top)-sy);if(d<nearest){nearest=d;mini=f;}}}if(mini){mini.tapUntil=clock.elapsedTime+.85;pollinationBurst(mini.bloom.getWorldPosition(new THREE.Vector3()),specs[mini.kind].center);playSfx("bloom-open");notify("A florzinha abriu ao seu toque! 🌸");}else{const hit=ray.intersectObjects(hitTargets,false).length>0;const wp=new THREE.Vector3();head.getWorldPosition(wp);wp.project(camera);const fx=(wp.x*.5+.5)*rect.width,fy=(-wp.y*.5+.5)*rect.height;const nearHead=Math.hypot((lastX-rect.left)-fx,(lastY-rect.top)-fy)<150;if(hit||nearHead){const held=performance.now()-pointerStartedAt;registerFlowerTap(held);animateBloom(!bloomed);playSfx(bloomed?'bloom-open':'bloom-close');notify(bloomed?'A flor se abriu ao seu toque. 🌸':'A flor recolheu as pétalas.');}}}dragging=false;});
     canvas.addEventListener('pointercancel',()=>dragging=false);
     canvas.addEventListener('wheel',e=>{e.preventDefault();radius=THREE.MathUtils.clamp(radius+e.deltaY*.008,6.3,14);updateCamera();},{passive:false});
     updateCamera();
