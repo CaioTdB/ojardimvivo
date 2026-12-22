@@ -216,6 +216,34 @@ footer{color:#9b819e}
 }
 @media(prefers-reduced-motion:reduce){.ambient-decor svg{animation:none}}
 
+
+/* Caderno de descobertas — segredos já revelados */
+.discovery-trigger{border-color:#ddc6e5;background:linear-gradient(120deg,#fff4ec,#f5eaff);color:#80618d}
+.discovery-trigger:hover{border-color:#bd9bc9;background:linear-gradient(120deg,#ffebef,#ede5ff)}
+.discovery-modal[hidden]{display:none!important}
+.discovery-modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:18px;background:rgba(49,39,60,.38);backdrop-filter:blur(9px)}
+.discovery-card{width:min(560px,100%);max-height:min(82vh,720px);overflow:auto;padding:23px;border:1px solid #ead9e9;border-radius:25px;background:linear-gradient(145deg,#fffaf4 0%,#f8effa 58%,#eff8ef 100%);box-shadow:0 26px 90px rgba(54,39,68,.28);color:#4d405b}
+.discovery-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.discovery-kicker{font-size:9px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:#a276a0;margin-bottom:7px}
+.discovery-title{font:600 27px/1.1 Georgia,serif;color:#574365;margin:0}
+.discovery-intro{font-size:11px;line-height:1.6;color:#897b91;margin:8px 0 17px;max-width:420px}
+.discovery-close{width:36px;height:36px;flex:0 0 36px;border:1px solid #eadceb;border-radius:50%;background:#fffaf7;color:#80678b;font-size:20px;line-height:1}
+.discovery-close:hover{background:#f4e8f6;border-color:#c9aad2}
+.discovery-progress{padding:13px 14px;margin-bottom:14px;border:1px solid #eaddeb;border-radius:15px;background:rgba(255,255,255,.62)}
+.discovery-progress-top{display:flex;justify-content:space-between;gap:10px;font-size:10px;font-weight:700;color:#6e5a79;margin-bottom:9px}
+.discovery-progress-track{height:7px;border-radius:20px;overflow:hidden;background:#ece2ee}
+.discovery-progress-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#e5a7bd,#b89bd9,#9bcba5);transition:width .35s ease}
+.discovery-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.discovery-item{min-width:0;display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #eadfea;border-radius:15px;background:rgba(255,255,255,.68)}
+.discovery-item.found{border-color:#d8c5e2;background:linear-gradient(120deg,rgba(255,242,247,.94),rgba(244,239,255,.94))}
+.discovery-icon{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#fff0dc,#f5e5f6);font-size:20px}
+.discovery-item:not(.found) .discovery-icon{color:#b2a6b7;background:#f0ebf1;font-size:17px}
+.discovery-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:700;color:#594a63}
+.discovery-status{display:block;margin-top:4px;font-size:9px;color:#9b8ca0}
+.discovery-item.found .discovery-status{color:#66866d}
+.discovery-foot{margin:15px 2px 0;font-size:9px;line-height:1.5;color:#97899a;text-align:center}
+@media(max-width:430px){.discovery-card{padding:18px;border-radius:20px}.discovery-title{font-size:24px}.discovery-list{gap:7px}.discovery-item{padding:9px;gap:7px}.discovery-icon{width:31px;height:31px;flex-basis:31px}.discovery-name{font-size:10px}.discovery-status{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.discovery-progress-fill{transition:none}}
 </style>
 </head>
 <body>
@@ -238,7 +266,7 @@ footer{color:#9b819e}
 <div class="overlaytop"><span class="scene-tag">✧ Jardim em 3 dimensões</span><span class="drag-hint">Arraste para observar · Scroll para aproximar</span></div>
 <div class="overlaybottom"><div><div class="flower-caption" id="flowerCaption">Margarida</div><div class="caption-sub" id="flowerCaptionSub">alegria nas pequenas coisas</div></div><div class="sunread" id="sunRead">☀ Luz da manhã</div></div>
 </div>
-<div class="stagefoot"><div class="tip" id="tip">Clique nas pétalas para abrir ou recolher. Arraste o cenário para olhar de outros ângulos.</div><div class="stageactions"><button class="btn main" id="bloomBtn">✿ <span id="bloomLabel">Fazer florescer</span></button><button class="btn" id="resetBtn">↺ Recomeçar</button></div></div>
+<div class="stagefoot"><div class="tip" id="tip">Clique nas pétalas para abrir ou recolher. Arraste o cenário para olhar de outros ângulos.</div><div class="stageactions"><button class="btn main" id="bloomBtn">✿ <span id="bloomLabel">Fazer florescer</span></button><button class="btn discovery-trigger" id="discoveriesBtn" type="button">✧ Minhas descobertas</button><button class="btn" id="resetBtn">↺ Recomeçar</button></div></div>
 </section>
 <aside class="panel">
 <section><div class="sectionhead"><h2>Escolha sua flor</h2><span class="micro">01 / ESPÉCIES</span></div>
@@ -300,6 +328,21 @@ footer{color:#9b819e}
 <footer><span>MODELADO COM CURIOSIDADE, LUZ E UM POUCO DE MAGIA</span><span>Respire fundo. Você também está florescendo. ✿</span></footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="discovery-modal" id="discoveryModal" hidden>
+  <section class="discovery-card" role="dialog" aria-modal="true" aria-labelledby="discoveryTitle" aria-describedby="discoveryIntro">
+    <div class="discovery-head">
+      <div><div class="discovery-kicker">Pequenos segredos do jardim</div><h2 class="discovery-title" id="discoveryTitle">Minhas descobertas</h2></div>
+      <button class="discovery-close" id="discoveryClose" type="button" aria-label="Fechar descobertas">×</button>
+    </div>
+    <p class="discovery-intro" id="discoveryIntro">Cada flor guarda uma surpresa. As que você já encontrou ficam registradas aqui — as outras continuam em segredo.</p>
+    <div class="discovery-progress">
+      <div class="discovery-progress-top"><span>Seu caderno de descobertas</span><span id="discoverySummary">0 de 8</span></div>
+      <div class="discovery-progress-track" role="progressbar" aria-label="Progresso de descobertas" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="discoveryProgress"><div class="discovery-progress-fill" id="discoveryProgressFill"></div></div>
+    </div>
+    <div class="discovery-list" id="discoveryList"></div>
+    <p class="discovery-foot">Continue explorando com calma. O jardim ainda tem surpresas para você. ✧</p>
+  </section>
+</div>
 <script>
 (function loadThree(){
   function start(){if(window.THREE){initGarden();return;}loadFallback();}
@@ -741,6 +784,17 @@ function initGarden(){
     }
     scene.userData.pollenGroups??=[];scene.userData.pollenGroups.push({group,age:0});
   }
+  const discoveryItems=[
+    {id:"daisy",name:"Margarida",icon:"🌼"},
+    {id:"sunflower",name:"Girassol",icon:"🌻"},
+    {id:"tulip",name:"Tulipa",icon:"🌷"},
+    {id:"rose",name:"Rosa",icon:"🌹"},
+    {id:"alstroemeria",name:"Astromélia",icon:"🌺"},
+    {id:"whiteRose",name:"Rosa branca",icon:"🤍"},
+    {id:"lily",name:"Lírio oriental",icon:"⚜️"},
+    {id:"peony",name:"Peônia",icon:"🪷"}
+  ];
+  secretFound=discoveryItems.map(item=>item.id).filter(id=>secretFound.includes(id));
   const secretMessages={
     daisy:"Você encontrou o coração ensolarado da Margarida. Que a alegria sempre encontre um jeito de florescer. ☀️",
     sunflower:"O Girassol guardava um pequeno sol só para você. Continue seguindo a luz. 🌻",
@@ -752,7 +806,29 @@ function initGarden(){
     peony:"A Peônia dançou com o vento e deixou escapar seu segredo. Florescer também é se permitir brincar. 🪷"
   };
   function updateSecretCount(){
-    const el=$("secretCount");if(el)el.textContent="✧ "+secretFound.length+"/8 segredos";
+    const foundCount=discoveryItems.filter(item=>secretFound.includes(item.id)).length;
+    const el=$("secretCount");if(el)el.textContent="✧ "+foundCount+"/8 segredos";
+  }
+  function renderDiscoveries(){
+    const foundCount=discoveryItems.filter(item=>secretFound.includes(item.id)).length;
+    $("discoverySummary").textContent=foundCount+" de 8";
+    $("discoveryProgress").setAttribute("aria-valuenow",String(foundCount));
+    $("discoveryProgressFill").style.width=(foundCount/8*100)+"%";
+    $("discoveryList").innerHTML=discoveryItems.map(item=>{
+      const found=secretFound.includes(item.id);
+      return '<article class="discovery-item'+(found?' found':'')+'"><span class="discovery-icon">'+(found?item.icon:'?')+'</span><span style="min-width:0"><span class="discovery-name">'+(found?item.name:'Segredo escondido')+'</span><span class="discovery-status">'+(found?'Descoberta ✨':'Ainda não encontrada')+'</span></span></article>';
+    }).join("");
+  }
+  function openDiscoveries(){
+    renderDiscoveries();
+    $("discoveryModal").hidden=false;
+    document.body.style.overflow="hidden";
+    $("discoveryClose").focus();
+  }
+  function closeDiscoveries(){
+    $("discoveryModal").hidden=true;
+    document.body.style.overflow="";
+    $("discoveriesBtn").focus();
   }
   function unlockFlowerSecret(){
     if(secretFound.includes(kind))return;
@@ -781,6 +857,10 @@ function initGarden(){
     }
   }
   function bindControls(){
+    $('discoveriesBtn').addEventListener('click',openDiscoveries);
+    $('discoveryClose').addEventListener('click',closeDiscoveries);
+    $('discoveryModal').addEventListener('click',e=>{if(e.target===$('discoveryModal'))closeDiscoveries();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('discoveryModal').hidden)closeDiscoveries();});
     $('bloomBtn').addEventListener('click',()=>{requestAnimationFrame(()=>{if(kind==='daisy'&&bloomed)addPollenBurst();});});
     canvas.addEventListener('click',e=>{if(kind!=='daisy'||!bloomed)return;const rect=canvas.getBoundingClientRect(),ray=new THREE.Raycaster(),m=new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1,-((e.clientY-rect.top)/rect.height)*2+1);ray.setFromCamera(m,camera);const p=new THREE.Vector3();head.getWorldPosition(p);p.project(camera);const x=(p.x*.5+.5)*rect.width,y=(-p.y*.5+.5)*rect.height;if(Math.hypot(e.clientX-rect.left-x,e.clientY-rect.top-y)<145)addPollenBurst();});
     document.querySelectorAll('.flower').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.flower;kindSelectedAt=performance.now();secretTaps=[];roseBloomCount=0;daisyWaterCount=0;tulipSawSunrise=false;tulipSawSunset=false;sunflowerAtSunset=false;rebuildFlower();makeMiniFlowers();moveSun(Number($('sunRange').value));playSfx('flower-'+kind);notify(specs[kind].caption+' escolhida. As flores pequenas acompanharam a espÃ©cie.');}));
