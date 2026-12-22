@@ -328,7 +328,7 @@ function initGarden(){
   let miniFlowers=[],miniHitTargets=[],pollinators=[],pollinationBursts=[];
   let currentSun=24,headTargetX=0,headTargetZ=0,lastSunSound=0,pointerStartedAt=0,kindSelectedAt=performance.now();
   let secretFound=[];try{secretFound=JSON.parse(localStorage.getItem("jardimVivoSecrets")||"[]");if(!Array.isArray(secretFound))secretFound=[];}catch(e){secretFound=[];}
-  let secretTaps=[],roseBloomCount=0,tulipSawSunrise=false,tulipSawSunset=false,sunflowerAtSunset=false;
+  let secretTaps=[],roseBloomCount=0,daisyWaterCount=0,tulipSawSunrise=false,tulipSawSunset=false,sunflowerAtSunset=false;
   let audioCtx=null,masterBus=null,musicBus=null,sfxBus=null,musicTimer=null,musicNext=0,musicStep=0,audioEnabled=false;
   const sunPosition=new THREE.Vector3(-3.8,5.15,-2.8);
   const specs={
@@ -766,7 +766,6 @@ function initGarden(){
   function registerFlowerTap(pressDuration){
     const now=performance.now();
     secretTaps=secretTaps.filter(t=>now-t<5000);secretTaps.push(now);
-    if(kind==="daisy"&&secretTaps.length>=5)unlockFlowerSecret();
     if(kind==="sunflower"&&sunflowerAtSunset)unlockFlowerSecret();
     if(kind==="tulip"&&tulipSawSunrise&&tulipSawSunset)unlockFlowerSecret();
     if(kind==="alstroemeria"&&secretTaps.filter(t=>now-t<2600).length>=3)unlockFlowerSecret();
@@ -775,21 +774,21 @@ function initGarden(){
     if(kind==="peony"&&wind&&secretTaps.filter(t=>now-t<4200).length>=3)unlockFlowerSecret();
   }
   function registerSunSecret(value){
-    if(kind==="sunflower"&&Number(value)>=88)sunflowerAtSunset=true;
+    if(kind==="sunflower"&&Number(value)>=88){sunflowerAtSunset=true;unlockFlowerSecret();}
     if(kind==="tulip"){
       if(Number(value)<=12)tulipSawSunrise=true;
-      if(tulipSawSunrise&&Number(value)>=88)tulipSawSunset=true;
+      if(tulipSawSunrise&&Number(value)>=88){tulipSawSunset=true;unlockFlowerSecret();}
     }
   }
   function bindControls(){
     $('bloomBtn').addEventListener('click',()=>{requestAnimationFrame(()=>{if(kind==='daisy'&&bloomed)addPollenBurst();});});
     canvas.addEventListener('click',e=>{if(kind!=='daisy'||!bloomed)return;const rect=canvas.getBoundingClientRect(),ray=new THREE.Raycaster(),m=new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1,-((e.clientY-rect.top)/rect.height)*2+1);ray.setFromCamera(m,camera);const p=new THREE.Vector3();head.getWorldPosition(p);p.project(camera);const x=(p.x*.5+.5)*rect.width,y=(-p.y*.5+.5)*rect.height;if(Math.hypot(e.clientX-rect.left-x,e.clientY-rect.top-y)<145)addPollenBurst();});
-    document.querySelectorAll('.flower').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.flower;kindSelectedAt=performance.now();secretTaps=[];roseBloomCount=0;tulipSawSunrise=false;tulipSawSunset=false;sunflowerAtSunset=false;rebuildFlower();makeMiniFlowers();moveSun(Number($('sunRange').value));playSfx('flower-'+kind);notify(specs[kind].caption+' escolhida. As flores pequenas acompanharam a espÃ©cie.');}));
+    document.querySelectorAll('.flower').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.flower;kindSelectedAt=performance.now();secretTaps=[];roseBloomCount=0;daisyWaterCount=0;tulipSawSunrise=false;tulipSawSunset=false;sunflowerAtSunset=false;rebuildFlower();makeMiniFlowers();moveSun(Number($('sunRange').value));playSfx('flower-'+kind);notify(specs[kind].caption+' escolhida. As flores pequenas acompanharam a espÃ©cie.');}));
     $('soundToggle').addEventListener('click',toggleAudio);
     $('sunRange').addEventListener('input',e=>{registerSunSecret(e.target.value);moveSun(Number(e.target.value));});
     $('bloomBtn').addEventListener('click',()=>{animateBloom(!bloomed);playSfx(bloomed?'bloom-open':'bloom-close');let secretJustFound=false;if(kind==='rose'){roseBloomCount++;if(roseBloomCount>=4)secretJustFound=unlockFlowerSecret();}if(!secretJustFound)notify(bloomed?'As pétalas se abriram. 🌼':'A flor recolheu suas pétalas.');});
     $('resetBtn').addEventListener('click',()=>{kind='daisy';wind=false;if(plant)plant.rotation.set(0,0,0);document.querySelectorAll('.tool').forEach(b=>b.classList.remove('on'));$('windBtn').classList.remove('on');$('sunRange').value=24;rebuildFlower();makeMiniFlowers();moveSun(24);yaw=.32;pitch=.80;radius=9.1;updateCamera();refreshQuote();playSfx('reset');notify('Seu jardim voltou a florescer.');});
-    $('waterBtn').addEventListener('click',()=>{animateBloom(true);startRain();playSfx('water');$('waterBtn').classList.add('on');notify('Uma chuva delicada refresca as pétalas. 💧');setTimeout(()=>{if(rain)startRain();$('waterBtn').classList.remove('on');},4000);});
+    $('waterBtn').addEventListener('click',()=>{animateBloom(true);startRain();playSfx('water');$('waterBtn').classList.add('on');let secretJustFound=false;if(kind==='daisy'){daisyWaterCount++;if(daisyWaterCount>=3)secretJustFound=unlockFlowerSecret();}if(!secretJustFound)notify('Uma chuva delicada refresca as pétalas. 💧');setTimeout(()=>{if(rain)startRain();$('waterBtn').classList.remove('on');},4000);});
     $('windBtn').addEventListener('click',()=>{wind=!wind;$('windBtn').classList.toggle('on',wind);playSfx('wind');notify(wind?'Uma brisa está passando pelo jardim.':'A brisa descansou.');});
     $('beeBtn').addEventListener('click',()=>togglePollinator("bee","#f2bd42","beeBtn"));
     $('hummingbirdBtn').addEventListener('click',()=>togglePollinator("hummingbird","#258c80","hummingbirdBtn"));
