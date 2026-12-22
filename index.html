@@ -760,7 +760,7 @@ function initGarden(){
     try{localStorage.setItem("jardimVivoSecrets",JSON.stringify(secretFound));}catch(e){}
     updateSecretCount();addSparkles();
     const pos=head.getWorldPosition(new THREE.Vector3());
-    pollinationBurst(pos,specs[kind].center);sparkleSound();
+    pollinationBurst(pos,specs[kind].center);playSfx("sparkle");
     notify(secretMessages[kind]);return true;
   }
   function registerFlowerTap(pressDuration){
